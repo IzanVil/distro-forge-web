@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.taste-skill/
+.superpowers/
+shots/
+test-results/
+playwright-report/
