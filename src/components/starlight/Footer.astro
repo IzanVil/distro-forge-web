@@ -1,0 +1,131 @@
+---
+import EditLink from '@astrojs/starlight/components/EditLink.astro';
+import LastUpdated from '@astrojs/starlight/components/LastUpdated.astro';
+import Pagination from '@astrojs/starlight/components/Pagination.astro';
+import { landing } from '../../i18n/landing';
+import { footerColumns, homePath } from '../../i18n/links';
+
+const lang = Astro.locals.starlightRoute.lang === 'es' ? 'es' : 'en';
+const t = landing[lang];
+const base = import.meta.env.BASE_URL;
+---
+<footer class="df-footer">
+  <div class="df-footer__meta">
+    <EditLink />
+    <LastUpdated />
+  </div>
+  <Pagination />
+  <div class="df-footer__panel">
+    <div class="df-footer__brand">
+      <a class="df-footer__logo" href={homePath(lang, base)}><img src={`${base}favicon.svg`} alt="" width="24" height="24" />Distro Forge</a>
+      <p>{t.footer.lede}</p>
+    </div>
+    {footerColumns(lang, base).map((column) => (
+      <div class="df-footer__col">
+        <h2>{column.title}</h2>
+        <ul>
+          {column.links.map(([href, label]) => (
+            <li><a href={href}>{label}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <div class="df-footer__legal">
+      <span>{t.footer.copyright}</span>
+      <span>{t.footer.trademarks}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .df-footer {
+    --inv-bg: #161b22;
+    --inv-ink: #e3e7ed;
+    --inv-muted: #9aa5b5;
+    --inv-line: #2b3340;
+    display: grid;
+    gap: 1.5rem;
+  }
+  :global([data-theme='dark']) .df-footer {
+    --inv-bg: #0f1318;
+  }
+  .df-footer__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 3rem;
+    margin-top: 3rem;
+    color: var(--ink-muted);
+    font-size: var(--sl-text-sm);
+  }
+  .df-footer__meta:empty {
+    display: none;
+  }
+  .df-footer__panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+    padding: 2rem;
+    border-radius: 20px;
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+  }
+  .df-footer__brand {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    grid-column: 1 / -1;
+  }
+  .df-footer__brand p {
+    max-width: 36ch;
+    margin: 0;
+    color: var(--inv-muted);
+  }
+  .df-footer__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    color: var(--inv-ink);
+    font: 500 1.25rem/1 var(--font-sans);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .df-footer__col h2 {
+    margin: 0 0 0.5rem;
+    color: var(--inv-muted);
+    font: 500 0.875rem/1.4 var(--font-sans);
+  }
+  .df-footer__col ul {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .df-footer__col li {
+    margin: 0;
+  }
+  .df-footer__col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--inv-ink);
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 160ms ease;
+  }
+  .df-footer__col a:hover {
+    text-decoration-color: currentColor;
+  }
+  .df-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    grid-column: 1 / -1;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--inv-line);
+    color: var(--inv-muted);
+    font-size: var(--sl-text-sm);
+  }
+</style>

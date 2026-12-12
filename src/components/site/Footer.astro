@@ -1,6 +1,7 @@
 ---
 import ThemeSelect from './ThemeSelect.astro';
 import { landing, type Lang } from '../../i18n/landing';
+import { footerColumns, homePath, installPath } from '../../i18n/links';
 
 interface Props {
   lang: Lang;
@@ -11,31 +12,10 @@ interface Props {
 const { lang, path = '', close = true } = Astro.props;
 const t = landing[lang];
 const base = import.meta.env.BASE_URL;
-const home = lang === 'en' ? base : `${base}es/`;
+const home = homePath(lang, base);
 const other = lang === 'en' ? `${base}es/${path}` : `${base}${path}`;
-const install = `${home}docs/install/`;
-const repo = 'https://github.com/IzanVil/distro-forge';
-const columns = [
-  {
-    title: t.footer.product,
-    links: [
-      [`${home}#wizard`, t.nav.links.wizard.label],
-      [`${home}#checks`, t.nav.links.checks.label],
-      [`${home}#desktops`, t.nav.links.desktops.label],
-      [`${home}#compare`, t.nav.compare],
-    ],
-  },
-  { title: t.footer.docs, links: [[install, t.footer.install]] },
-  {
-    title: t.footer.project,
-    links: [
-      [repo, t.footer.source],
-      [`${repo}/releases`, t.footer.releases],
-      [`${repo}/blob/master/LICENSE`, t.footer.license],
-      [`${repo}/blob/master/SECURITY.md`, t.footer.security],
-    ],
-  },
-];
+const install = installPath(lang, base);
+const columns = footerColumns(lang, base);
 ---
 <footer class="footer closing footer--dark ground-inverse" aria-labelledby={close ? 'close-h' : undefined}>
   <div class="wrap">

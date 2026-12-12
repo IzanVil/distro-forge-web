@@ -39,11 +39,18 @@
   --sl-color-text-accent: var(--accent);
   --sl-color-text-invert: var(--on-accent);
   --sl-color-bg: var(--bg);
-  --sl-color-bg-nav: var(--surface);
+  --sl-color-bg-nav: var(--bg);
   --sl-color-bg-sidebar: var(--bg);
   --sl-color-bg-inline-code: var(--code-bg);
   --sl-color-bg-accent: var(--accent);
   --sl-color-hairline-light: var(--line);
   --sl-color-hairline: var(--line);
   --sl-color-hairline-shade: var(--line);
+}
+
+@media (min-width: 50em) {
+  :root {
+    --sl-nav-height: 4.5rem;
+    --sl-nav-pad-x: 2rem;
+  }
 }

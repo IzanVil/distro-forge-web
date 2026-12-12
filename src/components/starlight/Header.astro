@@ -1,0 +1,121 @@
+---
+import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
+import Search from '@astrojs/starlight/components/Search.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import { landing } from '../../i18n/landing';
+import { homePath, installPath, navLinks } from '../../i18n/links';
+
+const lang = Astro.locals.starlightRoute.lang === 'es' ? 'es' : 'en';
+const t = landing[lang];
+const base = import.meta.env.BASE_URL;
+const home = homePath(lang, base);
+const install = installPath(lang, base);
+---
+<div class="df-header">
+  <a class="df-header__logo" href={home}><img src={`${base}favicon.svg`} alt="" width="26" height="26" />Distro Forge</a>
+  <nav class="df-header__links" aria-label={t.nav.main}>
+    {navLinks(lang, base).map(([href, label]) => (
+      <a href={href} aria-current={href === install ? 'true' : undefined}>{label}</a>
+    ))}
+  </nav>
+  <div class="df-header__search"><Search /></div>
+  <div class="df-header__end">
+    <LanguageSelect />
+    <ThemeSelect />
+    <a class="df-action" href={install}>{t.main}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a>
+  </div>
+</div>
+
+<style>
+  .df-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 100%;
+  }
+  .df-header__logo {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink);
+    font: 500 1.25rem/1 var(--font-sans);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .df-header__logo img {
+    width: 26px;
+    height: 26px;
+  }
+  .df-header__links {
+    display: none;
+    gap: 1.75rem;
+  }
+  .df-header__links a {
+    color: var(--ink);
+    font: 500 0.9375rem/1 var(--font-sans);
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 6px;
+    transition: text-decoration-color 160ms ease;
+  }
+  .df-header__links a:hover,
+  .df-header__links a[aria-current] {
+    text-decoration-color: currentColor;
+  }
+  .df-header__search {
+    display: flex;
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  .df-header__end {
+    display: none;
+    flex: none;
+    align-items: center;
+    gap: 1rem;
+  }
+  .df-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 44px;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 500 1rem/1 var(--font-sans);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 160ms ease, transform 160ms ease;
+  }
+  .df-action:hover {
+    background: var(--accent-hover);
+  }
+  .df-action:active {
+    transform: translateY(1px);
+  }
+  .df-action svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (min-width: 50rem) {
+    .df-header__end {
+      display: flex;
+    }
+    .df-header__search {
+      justify-content: flex-start;
+      max-width: 22rem;
+    }
+  }
+  @media (min-width: 72rem) {
+    .df-header__links {
+      display: flex;
+    }
+  }
+</style>

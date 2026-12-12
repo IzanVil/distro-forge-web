@@ -10,6 +10,11 @@ export default defineConfig({
       title: 'Distro Forge',
       logo: { src: './public/favicon.svg', alt: 'Distro Forge' },
       favicon: '/favicon.svg',
+      components: {
+        Header: './src/components/starlight/Header.astro',
+        Footer: './src/components/starlight/Footer.astro',
+        MobileMenuFooter: './src/components/starlight/MobileMenuFooter.astro',
+      },
       customCss: [
         '@fontsource-variable/archivo/wdth.css',
         '@fontsource-variable/martian-mono/wdth.css',

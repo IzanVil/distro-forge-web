@@ -1,0 +1,50 @@
+import { expect, test } from '@playwright/test';
+import { landing } from '../../src/i18n/landing';
+
+const docs = '/distro-forge-web/docs/install/';
+
+test('the docs header shows the logo, the landing nav words and the main action', async ({ page }) => {
+  await page.goto(docs);
+  const header = page.locator('header').first();
+  const t = landing.en;
+  await expect(header.getByRole('link', { name: 'Distro Forge', exact: true })).toHaveAttribute('href', '/distro-forge-web/');
+  for (const word of [t.nav.product, t.nav.compare, t.nav.docs, t.nav.source]) {
+    await expect(header.getByRole('link', { name: word, exact: true })).toBeVisible();
+  }
+  await expect(header.getByRole('link', { name: t.main, exact: true })).toHaveAttribute('href', docs);
+});
+
+test('the Spanish docs header reads in Spanish', async ({ page }) => {
+  await page.goto('/distro-forge-web/es/docs/install/');
+  const header = page.locator('header').first();
+  const t = landing.es;
+  for (const word of [t.nav.product, t.nav.compare, t.nav.docs]) {
+    await expect(header.getByRole('link', { name: word, exact: true })).toBeVisible();
+  }
+  await expect(header.getByRole('link', { name: t.main, exact: true })).toHaveAttribute('href', '/distro-forge-web/es/docs/install/');
+});
+
+test('the language picker on a docs page leads to the same page in Spanish', async ({ page }) => {
+  await page.goto(docs);
+  await page.locator('header starlight-lang-select select').first().selectOption({ label: 'Español' });
+  await page.waitForURL('**/distro-forge-web/es/docs/install/');
+});
+
+test('the footer of a docs page holds the license line', async ({ page }) => {
+  await page.goto(docs);
+  await expect(page.locator('footer').getByText(landing.en.footer.copyright)).toBeVisible();
+  await expect(page.locator('footer').getByRole('link', { name: landing.en.footer.license, exact: true })).toBeVisible();
+});
+
+test('on a phone the docs menu holds the landing nav words and the main action', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(docs);
+  await page.locator('button[popovertarget="starlight__sidebar"]').click();
+  const menu = page.locator('#starlight__sidebar');
+  const t = landing.en;
+  for (const word of [t.nav.product, t.nav.compare, t.nav.source]) {
+    await expect(menu.getByRole('link', { name: word, exact: true })).toBeVisible();
+  }
+  await expect(menu.locator('a.df-action')).toHaveText(t.main);
+  await expect(menu.locator('a.df-action')).toBeVisible();
+});
