@@ -29,6 +29,7 @@ export default defineConfig({
       sidebar: [
         { label: 'Start', translations: { es: 'Empezar' }, items: [{ slug: 'docs/install' }, { slug: 'docs/update' }, { slug: 'docs/first-build' }] },
         { label: 'Guides', translations: { es: 'Guías' }, items: [{ slug: 'docs/packages-and-firmware' }, { slug: 'docs/appearance' }, { slug: 'docs/first-boot-scripts' }, { slug: 'docs/builds-and-files' }] },
+        { label: 'Reference', translations: { es: 'Referencia' }, items: [{ slug: 'docs/blueprint' }, { slug: 'docs/boot-test' }, { slug: 'docs/system-check' }] },
       ],
     }),
   ],
