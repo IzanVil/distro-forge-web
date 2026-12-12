@@ -21,6 +21,7 @@ export interface LandingCopy {
     links: { wizard: Link; checks: Link; how: Link; video: Link; times: Link; desktops: Link };
     compare: string;
     docs: string;
+    news: string;
     source: string;
     menu: string;
     language: string;
@@ -63,6 +64,7 @@ export interface LandingCopy {
   };
   faq: { h2: string; p: string; link: string; items: { q: string; a: string }[] };
   close: { h2: string; p: string };
+  news: { title: string; lead: string; published: string; github: string; onlyEnglish: string };
   footer: {
     lede: string;
     product: string;
@@ -102,6 +104,7 @@ export const landing: Record<Lang, LandingCopy> = {
       },
       compare: 'Compare',
       docs: 'Docs',
+      news: 'News',
       source: 'GitHub',
       menu: 'Menu',
       language: 'Español',
@@ -254,6 +257,13 @@ export const landing: Record<Lang, LandingCopy> = {
       ],
     },
     close: { h2: 'Your own Debian live ISO', p: 'One command starts Distro Forge in your browser.' },
+    news: {
+      title: 'News',
+      lead: 'What each version of Distro Forge brings, from its releases on GitHub.',
+      published: 'Published on {date}',
+      github: 'View this release on GitHub',
+      onlyEnglish: 'The notes of this release are only in English.',
+    },
     footer: {
       lede: 'A web wizard that builds Debian live ISOs and boot-tests them in QEMU.',
       product: 'Product',
@@ -291,6 +301,7 @@ export const landing: Record<Lang, LandingCopy> = {
       },
       compare: 'Comparar',
       docs: 'Docs',
+      news: 'Novedades',
       source: 'GitHub',
       menu: 'Menú',
       language: 'English',
@@ -443,6 +454,13 @@ export const landing: Record<Lang, LandingCopy> = {
       ],
     },
     close: { h2: 'Tu propia ISO live de Debian', p: 'Una orden arranca Distro Forge en tu navegador.' },
+    news: {
+      title: 'Novedades',
+      lead: 'Lo que trae cada versión de Distro Forge, sacado de sus releases en GitHub.',
+      published: 'Publicada el {date}',
+      github: 'Ver esta release en GitHub',
+      onlyEnglish: 'Las notas de esta release solo están en inglés.',
+    },
     footer: {
       lede: 'Un asistente web que construye ISOs live de Debian y las prueba al arrancar en QEMU.',
       product: 'Producto',

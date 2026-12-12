@@ -1,0 +1,38 @@
+[
+  {
+    "tag_name": "v0.2.4",
+    "name": "0.2.4",
+    "published_at": "2026-12-09T10:00:00Z",
+    "body": "A draft that is not published yet.",
+    "html_url": "https://github.com/IzanVil/distro-forge/releases/tag/untagged-1",
+    "draft": true,
+    "prerelease": false
+  },
+  {
+    "tag_name": "v0.2.3",
+    "name": "0.2.3",
+    "published_at": "2026-12-07T10:24:01Z",
+    "body": "## English\n\n### Fixed\n\n- `pnpm start` stops with a clear message on an old Node.js.\n\n## Español\n\n### Corregido\n\n- `pnpm start` se para con un mensaje claro con un Node.js antiguo.\n",
+    "html_url": "https://github.com/IzanVil/distro-forge/releases/tag/v0.2.3",
+    "draft": false,
+    "prerelease": false
+  },
+  {
+    "tag_name": "v0.2.2",
+    "name": "0.2.2",
+    "published_at": "2026-12-05T18:00:00Z",
+    "body": "### Changed\n\n- The system inside the ISO is compressed with zstd instead of xz.\n",
+    "html_url": "https://github.com/IzanVil/distro-forge/releases/tag/v0.2.2",
+    "draft": false,
+    "prerelease": false
+  },
+  {
+    "tag_name": "v0.1.0",
+    "name": "0.1.0",
+    "published_at": "2026-12-01T12:00:00Z",
+    "body": "## English\n\nThe first version.\n\n## Español\n\nLa primera versión.\n",
+    "html_url": "https://github.com/IzanVil/distro-forge/releases/tag/v0.1.0",
+    "draft": false,
+    "prerelease": false
+  }
+]

@@ -1,0 +1,44 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { landing, type Lang } from '../../i18n/landing';
+import { newsPath } from '../../i18n/links';
+import { newsSidebar } from '../../lib/news-sidebar';
+import { formatDate, renderNotes } from '../../lib/notes';
+import { loadReleases, splitNotes, type Release } from '../../lib/releases';
+
+interface Props {
+  lang: Lang;
+  release: Release;
+}
+
+const { lang, release } = Astro.props;
+const t = landing[lang].news;
+const releases = await loadReleases();
+const notes = splitNotes(release.body);
+const own = lang === 'es' ? notes.es : notes.en;
+const html = renderNotes(own ?? notes.en);
+---
+<StarlightPage frontmatter={{ title: `Distro Forge ${release.name}`, description: `${t.title}: Distro Forge ${release.name}`, prev: false, next: false }} sidebar={newsSidebar(releases, landing[lang].news.title)}>
+  <p class="news-meta">
+    <time datetime={release.publishedAt}>{t.published.replace('{date}', formatDate(release.publishedAt, lang))}</time>
+    <a href={newsPath(lang, import.meta.env.BASE_URL)}>{t.title}</a>
+  </p>
+  {own === undefined && <p class="news-note">{t.onlyEnglish}</p>}
+  {own === undefined ? <div lang="en" set:html={html} /> : <div set:html={html} />}
+  <p><a href={release.url}>{t.github}</a></p>
+</StarlightPage>
+
+<style>
+  .news-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    color: var(--ink-muted);
+  }
+  .news-note {
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background: var(--accent-soft);
+  }
+</style>

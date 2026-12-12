@@ -6,6 +6,8 @@ export const homePath = (lang: Lang, base: string): string => (lang === 'en' ? b
 
 export const installPath = (lang: Lang, base: string): string => `${homePath(lang, base)}docs/install/`;
 
+export const newsPath = (lang: Lang, base: string): string => `${homePath(lang, base)}news/`;
+
 export function navLinks(lang: Lang, base: string): [string, string][] {
   const t = landing[lang];
   const home = homePath(lang, base);
@@ -13,6 +15,7 @@ export function navLinks(lang: Lang, base: string): [string, string][] {
     [`${home}#wizard`, t.nav.product],
     [`${home}#compare`, t.nav.compare],
     [installPath(lang, base), t.nav.docs],
+    [newsPath(lang, base), t.nav.news],
     [repo, t.nav.source],
   ];
 }
@@ -30,7 +33,13 @@ export function footerColumns(lang: Lang, base: string): { title: string; links:
         [`${home}#compare`, t.nav.compare],
       ],
     },
-    { title: t.footer.docs, links: [[installPath(lang, base), t.footer.install]] },
+    {
+      title: t.footer.docs,
+      links: [
+        [installPath(lang, base), t.footer.install],
+        [newsPath(lang, base), t.nav.news],
+      ],
+    },
     {
       title: t.footer.project,
       links: [

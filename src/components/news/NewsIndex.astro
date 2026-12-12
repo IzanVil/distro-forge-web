@@ -1,0 +1,54 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { landing, type Lang } from '../../i18n/landing';
+import { newsPath } from '../../i18n/links';
+import { newsSidebar } from '../../lib/news-sidebar';
+import { formatDate } from '../../lib/notes';
+import { loadReleases } from '../../lib/releases';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = landing[lang].news;
+const base = import.meta.env.BASE_URL;
+const releases = await loadReleases();
+---
+<StarlightPage frontmatter={{ title: t.title, description: t.lead, prev: false, next: false, tableOfContents: false }} sidebar={newsSidebar(releases, landing[lang].news.title)}>
+  <p>{t.lead}</p>
+  <ul class="news-list">
+    {releases.map((release) => (
+      <li>
+        <a href={`${newsPath(lang, base)}${release.tag}/`}>Distro Forge {release.name}</a>
+        <time datetime={release.publishedAt}>{formatDate(release.publishedAt, lang)}</time>
+      </li>
+    ))}
+  </ul>
+</StarlightPage>
+
+<style>
+  .news-list {
+    display: grid;
+    gap: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .news-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .news-list a {
+    font-size: var(--sl-text-xl);
+    font-weight: 600;
+  }
+  .news-list time {
+    color: var(--ink-muted);
+  }
+</style>

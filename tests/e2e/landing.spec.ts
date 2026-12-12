@@ -102,3 +102,15 @@ test('a desktop tab shows that desktop and hides the others', async ({ page }) =
   await expect(section.locator('#desktop-shot-1')).toBeVisible();
   await expect(section.locator('#desktop-shot-0')).toBeHidden();
 });
+
+for (const width of [1024, 1152, 1280, 1440]) {
+  test(`at ${width}px the nav words end before the language link`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/distro-forge-web/');
+    const ends = await page.$$eval('.nav__links .nav__link', (links) =>
+      links.filter((a) => a.getClientRects().length > 0).map((a) => a.getBoundingClientRect().right),
+    );
+    const actions = await page.locator('.nav__actions').boundingBox();
+    expect(Math.max(...ends)).toBeLessThanOrEqual(actions!.x);
+  });
+}
