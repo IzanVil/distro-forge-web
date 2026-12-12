@@ -1,54 +1,97 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/martian-mono/wdth.css';
-import '../styles/tokens.css';
-import '../styles/landing.css';
+import Nav from '../components/site/Nav.astro';
+import Footer from '../components/site/Footer.astro';
+import { landing, type Lang } from '../i18n/landing';
 
 interface Props {
-  lang: 'en' | 'es';
-  title: string;
+  lang: Lang;
+  path?: string;
 }
 
-const { lang, title } = Astro.props;
+const { lang, path = '' } = Astro.props;
+const t = landing[lang];
 const base = import.meta.env.BASE_URL;
-const theme = {
-  en: { label: 'Select theme', dark: 'Dark', light: 'Light', auto: 'Auto' },
-  es: { label: 'Seleccionar tema', dark: 'Oscuro', light: 'Claro', auto: 'Automático' },
-}[lang];
+const asset = (file: string) => `${base}assets/${file}`;
+const site = 'https://izanvil.github.io';
+const enUrl = `${site}${base}${path}`;
+const esUrl = `${site}${base}es/${path}`;
+const stylesheets = [
+  'system.css',
+  'ui/cards.css',
+  'motion/motion.css',
+  'backgrounds/backgrounds.css',
+  'layout/layout.css',
+  'icons/icon.css',
+  'ui/base.css',
+  'ui/search/fragment.css',
+  'ui/notify/fragment.css',
+  'ui/toggles/fragment.css',
+  'ui/window/fragment.css',
+  'ui/terminal-run/fragment.css',
+  'diagrams/diagram.css',
+];
+const moments = ['counter-rolls', 'line-carries-colour'];
 ---
-<html lang={lang}>
+<html lang={lang} data-type="software" data-radius="soft" data-ground="sky" data-buttons="pill" data-motion>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script is:inline>
       (() => {
         let stored = null;
         try {
           stored = localStorage.getItem('starlight-theme');
         } catch {}
-        document.documentElement.dataset.theme =
-          stored === 'light' || stored === 'dark'
-            ? stored
-            : matchMedia('(prefers-color-scheme: light)').matches
-              ? 'light'
-              : 'dark';
+        const theme =
+          stored === 'light' || stored === 'dark' ? stored : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.tone = theme;
       })();
     </script>
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <link rel="canonical" href={lang === 'en' ? enUrl : esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={lang === 'en' ? enUrl : esUrl} />
+    <meta property="og:image" content={`${site}${base}share.jpg`} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#e7eaee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161b22" media="(prefers-color-scheme: dark)" />
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+    {stylesheets.map((file) => <link rel="stylesheet" href={asset(file)} />)}
+    <link rel="stylesheet" href={`${base}site/landing.css`} />
+    <script is:inline>
+      document.documentElement.classList.add('m-enter');
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+    </script>
+    <script is:inline src={asset('backgrounds/backgrounds.js')}></script>
+    <script is:inline>
+      document.documentElement.classList.add('mo-js');
+      setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500);
+    </script>
+    <link rel="modulepreload" href={asset('moments/moments.js')} />
+    <link rel="modulepreload" href={asset('moments/lib.js')} />
+    {moments.map((id) => <link rel="modulepreload" href={asset(`moments/${id}/moment.js`)} />)}
   </head>
   <body>
-    <header>
-      <label data-theme-select>
-        <span>{theme.label}</span>
-        <select>
-          <option value="dark">{theme.dark}</option>
-          <option value="light">{theme.light}</option>
-          <option value="auto" selected>{theme.auto}</option>
-        </select>
-      </label>
-    </header>
-    <slot />
+    <Nav lang={lang} path={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} path={path} />
+    <script is:inline type="module" src={asset('system.js')}></script>
+    <script is:inline type="module" src={asset('layout/layout.js')}></script>
+    <script is:inline type="module" src={asset('diagrams/mount.js')}></script>
     <script>
       import { mountThemeSelect } from '../scripts/theme';
       mountThemeSelect();

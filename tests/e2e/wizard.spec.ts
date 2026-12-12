@@ -75,7 +75,7 @@ test('the wizard follows a light theme chosen on a dark system', async ({ browse
 
 test('the hero picture of the wizard takes no focus', async ({ page }) => {
   await page.goto('/distro-forge-web/');
-  await expect(page.locator('df-wizard[mode="static"]')).toHaveAttribute('role', 'img');
+  await expect(page.locator('.hero df-wizard[mode="static"]')).toHaveAttribute('role', 'img');
   for (let i = 0; i < 30; i += 1) {
     await page.keyboard.press('Tab');
     expect(await page.evaluate(() => document.activeElement?.closest('df-wizard[mode="static"]') ?? null)).toBeNull();

@@ -1,0 +1,21 @@
+---
+import { landing, type Lang } from '../../i18n/landing';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = landing[Astro.props.lang].nav.theme;
+---
+<label class="theme-select" data-theme-select>
+  <span class="sr-only">{t.label}</span>
+  <svg class="theme-select__icon" viewBox="0 0 16 16" aria-hidden="true">
+    <circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+    <path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" />
+  </svg>
+  <select>
+    <option value="dark">{t.dark}</option>
+    <option value="light">{t.light}</option>
+    <option value="auto" selected>{t.auto}</option>
+  </select>
+</label>

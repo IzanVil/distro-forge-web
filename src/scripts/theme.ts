@@ -23,6 +23,12 @@ function systemTheme(): 'light' | 'dark' {
   return window.matchMedia(LIGHT).matches ? 'light' : 'dark';
 }
 
+function setTheme(theme: 'light' | 'dark'): void {
+  const root = document.documentElement;
+  root.dataset.theme = theme;
+  if (root.dataset.tone !== undefined) root.dataset.tone = theme;
+}
+
 export function storedTheme(): ThemeChoice {
   const value = read();
   return value === 'light' || value === 'dark' ? value : 'auto';
@@ -30,7 +36,7 @@ export function storedTheme(): ThemeChoice {
 
 export function applyTheme(choice: ThemeChoice): void {
   write(choice === 'auto' ? '' : choice);
-  document.documentElement.dataset.theme = choice === 'auto' ? systemTheme() : choice;
+  setTheme(choice === 'auto' ? systemTheme() : choice);
   for (const select of document.querySelectorAll<HTMLSelectElement>('[data-theme-select] select')) {
     select.value = choice;
   }
@@ -42,6 +48,6 @@ export function mountThemeSelect(): void {
     select.addEventListener('change', () => applyTheme(select.value as ThemeChoice));
   }
   window.matchMedia(LIGHT).addEventListener('change', () => {
-    if (storedTheme() === 'auto') document.documentElement.dataset.theme = systemTheme();
+    if (storedTheme() === 'auto') setTheme(systemTheme());
   });
 }

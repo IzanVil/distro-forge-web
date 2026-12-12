@@ -1,0 +1,26 @@
+---
+import Wizard from './Wizard.astro';
+import { landing, type Lang } from '../../i18n/landing';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = landing[lang].wizard;
+---
+<section class="section" id="wizard" aria-labelledby="wizard-h">
+  <div class="wrap">
+    <div class="grid app-head">
+      <h2 class="span-5" id="wizard-h">{t.h2}</h2>
+      <p class="span-6 start-7">{t.p}</p>
+    </div>
+    <div class="app-frame fill ui ui-app" role="group" aria-label={t.label}>
+      <div class="app-frame__bar">
+        <span class="app-frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="app-frame__url">http://127.0.0.1:8484</span>
+      </div>
+      <Wizard locale={lang} mode="interactive" />
+    </div>
+  </div>
+</section>

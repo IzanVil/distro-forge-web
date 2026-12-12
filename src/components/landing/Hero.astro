@@ -1,0 +1,40 @@
+---
+import Wizard from './Wizard.astro';
+import { landing, type Lang } from '../../i18n/landing';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = landing[lang];
+const base = import.meta.env.BASE_URL;
+const home = lang === 'en' ? base : `${base}es/`;
+const [built, booted, ready] = t.hero.card.steps;
+---
+<section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">{t.hero.h1}</h1>
+        <p class="hero__lead">{t.hero.lead}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={`${home}docs/install/`}>{t.main}</a>
+          <a class="btn btn--secondary" href="#video">{t.hero.secondary}</a>
+        </div>
+        <p class="hero__proof">{t.hero.fact}</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label={t.hero.art} data-fx="fluted-glass" data-fx-seed="11">
+        <div class="ly-piece ly-piece--main hero__window" aria-hidden="true">
+          <Wizard locale={lang} mode="static" step="desktop" label={t.hero.art} />
+        </div>
+        <div class="ly-piece ly-piece--note iso-card" aria-hidden="true" data-ly-steps="700">
+          <div class="iso-card__head"><span class="iso-card__file">{t.hero.card.title}</span><span class="iso-card__status" data-step data-step-at="4">{t.hero.card.status}</span></div>
+          <div class="iso-card__line" data-step><span class="iso-card__tick">✓</span><span>{built}</span></div>
+          <div class="iso-card__line" data-step><span class="iso-card__tick">✓</span><span>{booted}</span></div>
+          <div class="iso-card__line" data-step><span class="iso-card__tick">✓</span><span>{ready}, <b>{t.hero.card.size}</b></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+import { describe, expect, test } from 'vitest';
+import { landing } from '../../src/i18n/landing';
+
+const keysDeep = (value: unknown, prefix = ''): string[] => {
+  if (Array.isArray(value)) return [`${prefix}[${value.length}]`, ...value.flatMap((item, i) => keysDeep(item, `${prefix}[${i}]`))];
+  if (value !== null && typeof value === 'object')
+    return Object.entries(value).flatMap(([key, child]) => [`${prefix}.${key}`, ...keysDeep(child, `${prefix}.${key}`)]);
+  return [];
+};
+
+const strings = (value: unknown): string[] => {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(strings);
+  if (value !== null && typeof value === 'object') return Object.values(value).flatMap(strings);
+  return [];
+};
+
+describe('landing copy', () => {
+  test('the landing copy has the same keys in both languages', () => {
+    expect(keysDeep(landing.es)).toEqual(keysDeep(landing.en));
+  });
+
+  test('no string is empty in either language', () => {
+    for (const lang of ['en', 'es'] as const) expect(strings(landing[lang]).filter((s) => s.trim() === '')).toEqual([]);
+  });
+
+  test('the main action is named as the spec says', () => {
+    expect(landing.en.main).toBe('Install Distro Forge');
+    expect(landing.es.main).toBe('Instalar Distro Forge');
+  });
+
+  test('the hero and the build-time figures agree on the KDE Plasma time', () => {
+    expect(landing.en.hero.fact).toContain('16 minutes');
+    expect(landing.en.times.figures.map((f) => f.value)).toContain('16');
+    expect(landing.es.hero.fact).toContain('16 minutos');
+  });
+
+  test('no text names the maintainer’s email', () => {
+    for (const lang of ['en', 'es'] as const) expect(strings(landing[lang]).join(' ')).not.toMatch(/@[a-z0-9-]+\.[a-z]/i);
+  });
+});

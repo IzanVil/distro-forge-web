@@ -1,0 +1,79 @@
+---
+import ThemeSelect from './ThemeSelect.astro';
+import { landing, type Lang } from '../../i18n/landing';
+
+interface Props {
+  lang: Lang;
+  path?: string;
+  close?: boolean;
+}
+
+const { lang, path = '', close = true } = Astro.props;
+const t = landing[lang];
+const base = import.meta.env.BASE_URL;
+const home = lang === 'en' ? base : `${base}es/`;
+const other = lang === 'en' ? `${base}es/${path}` : `${base}${path}`;
+const install = `${home}docs/install/`;
+const repo = 'https://github.com/IzanVil/distro-forge';
+const columns = [
+  {
+    title: t.footer.product,
+    links: [
+      [`${home}#wizard`, t.nav.links.wizard.label],
+      [`${home}#checks`, t.nav.links.checks.label],
+      [`${home}#desktops`, t.nav.links.desktops.label],
+      [`${home}#compare`, t.nav.compare],
+    ],
+  },
+  { title: t.footer.docs, links: [[install, t.footer.install]] },
+  {
+    title: t.footer.project,
+    links: [
+      [repo, t.footer.source],
+      [`${repo}/releases`, t.footer.releases],
+      [`${repo}/blob/master/LICENSE`, t.footer.license],
+      [`${repo}/blob/master/SECURITY.md`, t.footer.security],
+    ],
+  },
+];
+---
+<footer class="footer closing footer--dark ground-inverse" aria-labelledby={close ? 'close-h' : undefined}>
+  <div class="wrap">
+    {close && (
+      <div class="closing__cta close--type">
+        <div class="section-head">
+          <h2 id="close-h">{t.close.h2}</h2>
+          <p>{t.close.p}</p>
+        </div>
+        <a class="btn btn--primary btn--xl btn--wide" href={install}>{t.main}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8" /><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a>
+      </div>
+    )}
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href={home}><img class="nav__ring" src={`${base}favicon.svg`} alt="" width="26" height="26" />Distro Forge</a>
+          <p class="footer__lede">{t.footer.lede}</p>
+        </div>
+        {columns.map((column) => (
+          <div class="span-2 footer__col">
+            <h3>{column.title}</h3>
+            <ul>
+              {column.links.map(([href, label]) => (
+                <li><a href={href}>{label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div class="span-2 footer__col footer__prefs">
+          <a href={other} hreflang={lang === 'en' ? 'es' : 'en'} lang={lang === 'en' ? 'es' : 'en'}>{t.nav.language}</a>
+          <ThemeSelect lang={lang} />
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>{t.footer.copyright}</span>
+        <span>{t.footer.trademarks}</span>
+        <span id="footnote">{t.footer.footnote}</span>
+      </div>
+    </div>
+  </div>
+</footer>
