@@ -26,7 +26,9 @@ export default defineConfig({
         root: { label: 'English', lang: 'en' },
         es: { label: 'Español', lang: 'es' },
       },
-      sidebar: [{ label: 'Start', translations: { es: 'Empezar' }, items: [{ slug: 'docs/install' }] }],
+      sidebar: [
+        { label: 'Start', translations: { es: 'Empezar' }, items: [{ slug: 'docs/install' }, { slug: 'docs/update' }, { slug: 'docs/first-build' }] },
+      ],
     }),
   ],
 });
