@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/martian-mono/wdth.css';
+import '../styles/tokens.css';
+import '../styles/landing.css';
+
+interface Props {
+  lang: 'en' | 'es';
+  title: string;
+}
+
+const { lang, title } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const theme = {
+  en: { label: 'Select theme', dark: 'Dark', light: 'Light', auto: 'Auto' },
+  es: { label: 'Seleccionar tema', dark: 'Oscuro', light: 'Claro', auto: 'Automático' },
+}[lang];
+---
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <script is:inline>
+      (() => {
+        let stored = null;
+        try {
+          stored = localStorage.getItem('starlight-theme');
+        } catch {}
+        document.documentElement.dataset.theme =
+          stored === 'light' || stored === 'dark'
+            ? stored
+            : matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark';
+      })();
+    </script>
+  </head>
+  <body>
+    <header>
+      <label data-theme-select>
+        <span>{theme.label}</span>
+        <select>
+          <option value="dark">{theme.dark}</option>
+          <option value="light">{theme.light}</option>
+          <option value="auto" selected>{theme.auto}</option>
+        </select>
+      </label>
+    </header>
+    <slot />
+    <script>
+      import { mountThemeSelect } from '../scripts/theme';
+      mountThemeSelect();
+    </script>
+  </body>
+</html>

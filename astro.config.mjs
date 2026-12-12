@@ -10,6 +10,12 @@ export default defineConfig({
       title: 'Distro Forge',
       logo: { src: './public/favicon.svg', alt: 'Distro Forge' },
       favicon: '/favicon.svg',
+      customCss: [
+        '@fontsource-variable/archivo/wdth.css',
+        '@fontsource-variable/martian-mono/wdth.css',
+        './src/styles/tokens.css',
+        './src/styles/starlight.css',
+      ],
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },
