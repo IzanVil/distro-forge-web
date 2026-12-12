@@ -1,0 +1,64 @@
+---
+import en from '../../wizard/snapshots/en.json';
+import es from '../../wizard/snapshots/es.json';
+import appCss from '../../wizard/app.css?url';
+
+type Step = (typeof en.steps)[number];
+
+interface Props {
+  locale: 'en' | 'es';
+  mode: 'static' | 'interactive';
+  step?: string;
+  label?: string;
+}
+
+const { locale, mode, step, label } = Astro.props;
+const snapshot = locale === 'es' ? es : en;
+const first: Step = snapshot.steps.find((item) => item.id === step) ?? snapshot.steps[0]!;
+const relevel = (html: string) => html.replace(/<h([1-4])(?=[\s>])/g, (_, level: string) => `<h${level} aria-level="${Number(level) + 2}"`);
+const isStatic = mode === 'static';
+---
+<df-wizard locale={locale} mode={mode} step={first.id} role={isStatic ? 'img' : undefined} aria-label={isStatic ? label : undefined}>
+  <template shadowrootmode="open">
+    <link rel="stylesheet" href={appCss} />
+    <style>
+      .df-frame {
+        container-type: size;
+        height: 100%;
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+      .df-frame[inert] {
+        overflow: hidden;
+      }
+    </style>
+    <div class="df-frame" inert={isStatic}>
+      <Fragment set:html={relevel(first.html)} />
+    </div>
+  </template>
+  {
+    !isStatic &&
+      snapshot.steps.map((item) => (
+        <template data-step={item.id} data-route={item.route}>
+          <Fragment set:html={relevel(item.html)} />
+        </template>
+      ))
+  }
+</df-wizard>
+
+<style>
+  df-wizard {
+    display: block;
+    color-scheme: inherit;
+    min-height: 0;
+    height: var(--df-height, 44rem);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-raised);
+  }
+</style>
+
+<script>
+  import '../../wizard/df-wizard';
+</script>
