@@ -1,0 +1,51 @@
+---
+import Wizard from './Wizard.astro';
+import { landing, type Lang } from '../../i18n/landing';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = landing[lang].desktops;
+---
+<section class="section" id="desktops" aria-labelledby="desktops-h">
+  <div class="wrap">
+    <div class="grid app-head">
+      <h2 class="span-5" id="desktops-h">{t.h2}</h2>
+      <div class="span-6 start-7 desktops__intro">
+        <p>{t.p}</p>
+        <div class="tabs" role="tablist" aria-label={t.label}>
+          {t.items.map((item, i) => (
+            <button
+              class="tab"
+              type="button"
+              role="tab"
+              id={`desktop-tab-${i}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              aria-controls={`desktop-panel-${i} desktop-shot-${i}`}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="grid desktops__grid">
+      <div class="span-5 desktops__text">
+        {t.items.map((item, i) => (
+          <div class="desktops__panel" role="tabpanel" id={`desktop-panel-${i}`} aria-labelledby={`desktop-tab-${i}`} hidden={i !== 0}>
+            <p>{item.body}</p>
+          </div>
+        ))}
+      </div>
+      <div class="span-6 start-7 frame frame--photo desktops__frame">
+        {t.items.map((item, i) => (
+          <div class="frame__img desktops__shot" id={`desktop-shot-${i}`} data-slot={`desktop-${i}`} hidden={i !== 0}>
+            <Wizard locale={lang} mode="static" step="desktop" label={item.alt} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

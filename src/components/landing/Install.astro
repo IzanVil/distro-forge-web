@@ -1,0 +1,81 @@
+---
+import { landing, type Lang } from '../../i18n/landing';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = landing[lang].install;
+const base = import.meta.env.BASE_URL;
+const home = lang === 'en' ? base : `${base}es/`;
+const hosts = [
+  ['fedora', 'Fedora', 'sudo dnf install nodejs podman qemu-system-x86 ShellCheck'],
+  ['ubuntu', 'Ubuntu', 'sudo apt install nodejs podman qemu-system-x86 shellcheck'],
+];
+const icons = [
+  ['fedora', 'Fedora', '40'],
+  ['ubuntu', 'Ubuntu', '40'],
+  ['podman', 'Podman', '40'],
+  ['qemu', 'QEMU', '40'],
+  ['debian', 'Debian', '32'],
+];
+const commands = ['git clone https://github.com/IzanVil/distro-forge.git', 'cd distro-forge', 'pnpm install'];
+---
+<section class="section ground-surface" id="install" aria-labelledby="install-h" style="--hm: 2">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="install-h">{t.h2}</h2>
+      <p>{t.p}</p>
+    </div>
+    <ol class="grid install__steps">
+      <li class="card card--row span-4">
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3>{t.steps[0]!.h3}</h3>
+        <p>{t.steps[0]!.p}</p>
+        <div class="panel install__panel">
+          <div class="install__icons">
+            {icons.map(([file, name, width]) => (
+              <img class="ic ic-40" src={`${base}assets/icons/${file}.svg`} alt={name} width={width} height="40" />
+            ))}
+          </div>
+          {hosts.map(([, name, line]) => (
+            <pre class="install__cmd"><code><span class="install__host">{name}</span>{line}</code></pre>
+          ))}
+        </div>
+      </li>
+      <li class="card card--row span-4">
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3>{t.steps[1]!.h3}</h3>
+        <p>{t.steps[1]!.p}</p>
+        <div class="panel install__panel">
+          <pre class="install__cmd" id="install-commands"><code>{commands.join('\n')}</code></pre>
+          <button class="btn btn--secondary install__copy" type="button" data-copy="install-commands" data-copied={t.copied} hidden>{t.copy}</button>
+        </div>
+      </li>
+      <li class="card card--row span-4">
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3>{t.steps[2]!.h3}</h3>
+        <p>{t.steps[2]!.p}</p>
+        <div class="panel install__panel">
+          <pre class="install__cmd"><code>pnpm start</code></pre>
+          <pre class="install__out"><code>Distro Forge is running on http://127.0.0.1:8484</code></pre>
+          <a class="link" href={`${home}docs/install/`}>{t.guide}</a>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const source = document.getElementById(button.dataset.copy ?? '');
+    if (!source || !navigator.clipboard) continue;
+    button.hidden = false;
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(source.textContent ?? '');
+      button.textContent = button.dataset.copied ?? label;
+      setTimeout(() => (button.textContent = label), 2000);
+    });
+  }
+</script>

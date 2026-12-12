@@ -1,0 +1,39 @@
+---
+import { COLUMNS, columnLabels, tools } from '../../data/compare';
+import { landing, type Lang } from '../../i18n/landing';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = landing[lang].compare;
+---
+<section class="section" id="compare" aria-labelledby="compare-h" style="--hm: 2">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="compare-h">{t.h2}</h2>
+      <p>{t.p}</p>
+    </div>
+    <div class="compare" role="table" aria-labelledby="compare-h">
+      <div class="grid compare__row compare__head" role="row">
+        <span class="span-2" role="columnheader">{t.tool}</span>
+        {COLUMNS.map((column) => <span class="span-2" role="columnheader">{columnLabels[column][lang]}</span>)}
+      </div>
+      {tools.map((tool) => (
+        <div class={`grid compare__row${tool.id === 'distro-forge' ? ' is-ours' : ''}`} role="row">
+          <span class="span-2 compare__tool" role="rowheader"><a href={tool.url}>{tool.name}</a></span>
+          {COLUMNS.map((column) => {
+            const cell = tool[column];
+            return (
+              <span class="span-2 compare__cell" role="cell">
+                <span class="compare__label" aria-hidden="true">{columnLabels[column][lang]}</span>
+                {cell ? <span>{cell[lang]}</span> : <span class="muted">{t.notStated}</span>}
+              </span>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
