@@ -1,0 +1,30 @@
+---
+import { landing, type Lang } from '../../i18n/landing';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = landing[Astro.props.lang].how;
+const icons = ['ui:file-json', 'ui:file-cog', 'si:podman', 'ui:disc-3', 'si:qemu', 'ui:download'];
+const spec = JSON.stringify({
+  layout: 'timeline',
+  orient: 'v',
+  alt: t.alt,
+  steps: t.steps.map((step, i) => ({ label: step.label, sub: step.sub, icon: icons[i] })),
+});
+---
+<section class="section ground-surface" id="how" aria-labelledby="how-h" data-moment="line-carries-colour" data-moment-opts='{"from":"base"}'>
+  <div class="wrap">
+    <div class="grid fill how__grid">
+      <div class="span-5 section-head how__text">
+        <h2 id="how-h">{t.h2}</h2>
+        <p>{t.p}</p>
+        <p>{t.marker}</p>
+      </div>
+      <div class="span-6 start-7 panel how__panel">
+        <div class="dg" data-diagram role="img" aria-label={t.alt}><script type="application/json" set:html={spec} /></div>
+      </div>
+    </div>
+  </div>
+</section>

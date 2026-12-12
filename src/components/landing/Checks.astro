@@ -1,0 +1,131 @@
+---
+import { landing, type Lang } from '../../i18n/landing';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = landing[Astro.props.lang].checks;
+const files = [
+  ['auto/config', 'lb config noauto', '612 B'],
+  ['config/package-lists/desktop.list.chroot', 'sddm, task-kde-desktop', '22 B'],
+  ['config/package-lists/appearance.list.chroot', 'breeze-icon-theme, fonts-noto-core', '34 B'],
+  ['config/package-lists/console.list.chroot', 'console-setup', '14 B'],
+  ['config/hooks/live/9010-timezone.chroot', 'hook', '63 B'],
+  ['config/hooks/live/9050-display-manager.chroot', 'hook', '105 B'],
+  ['config/hooks/live/9100-enable-services.chroot', 'hook', '67 B'],
+  ['config/hooks/live/9900-check-live-user.chroot', 'hook', '228 B'],
+  ['config/bootloaders/grub-pc/config.cfg', 'GRUB', '481 B'],
+  ['config/preseed/display-manager.cfg.chroot', 'preseed', '50 B'],
+];
+const fileIcon = '<svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>';
+const warn = '<svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5 14 13H2z"/><path d="M8 6.5v3M8 11.2v.1"/></svg>';
+---
+<section class="section g2" id="checks" aria-labelledby="checks-h">
+  <div class="wrap">
+    <div class="group">
+      <div class="section-head">
+        <h2 id="checks-h">{t.h2}</h2>
+        <p>{t.p}</p>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>{t.packages.h3}</h3>
+          <p>{t.packages.p}</p>
+          <div class="panel" role="img" aria-label={`${t.packages.error}. ${t.packages.match}: ${t.packages.matchSub}`}>
+            <div class="stage stage--fade-b">
+              <div class="at-rise fit to-edge" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:56px;--ay-sm:56px" data-ui-loop aria-hidden="true">
+                <div class="ui ui-panel ui-search" data-ui="search">
+                  <div class="ui-search__field">
+                    <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
+                    <span class="ui-search__q"><span data-search-q>{t.packages.query}</span><i class="ui-search__caret"></i></span>
+                  </div>
+                  <p class="search-error">{t.packages.error}</p>
+                  <div class="ui-search__group">{t.packages.group}</div>
+                  <ul class="ui-search__list" data-search-list>
+                    <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 5 8 2.5 13.5 5v6L8 13.5 2.5 11z" /><path d="M2.5 5 8 7.5 13.5 5M8 7.5v6" /></svg></span><span class="ui-search__t"><b>{t.packages.match}</b></span><span class="ui-search__m">{t.packages.matchSub}</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>{t.scripts.h3}</h3>
+          <p>{t.scripts.p}</p>
+          <div class="panel" role="img" aria-label={t.scripts.notes.map((note) => `${note.title}: ${note.body}`).join('. ')}>
+            <div class="stage stage--fade-b">
+              <div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)" aria-hidden="true">
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    {t.scripts.notes.map((note) => (
+                      <li class="ui-note">
+                        <span class="ui-note__ico" set:html={warn} />
+                        <span class="ui-note__text"><span class="ui-note__title">{note.title}<time>{note.code}</time></span><span class="ui-note__body">{note.body}</span></span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="group">
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>{t.firmware.h3}</h3>
+          <p>{t.firmware.p}</p>
+          <div class="panel" role="img" aria-label={`${t.firmware.toggle.label}: ${t.firmware.toggle.sub}`}>
+            <div class="stage stage--fade-b">
+              <div class="at-right to-edge" style="--ax:32px;--ay:56px" aria-hidden="true">
+                <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                  <div class="ui-head">
+                    <div class="ui-title">{t.firmware.title}</div>
+                  </div>
+                  <ul class="ui-toggles__list">
+                    {t.firmware.rows.map((row) => (
+                      <li class="ui-tg ui-tg--info"><span class="ui-tg__text"><span class="ui-tg__label">{row.label}</span><span class="ui-tg__sub">{row.value}</span></span></li>
+                    ))}
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">{t.firmware.toggle.label}</span><span class="ui-tg__sub">{t.firmware.toggle.sub}</span></span>
+                      <span class="ui-switch is-on"><i></i></span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>{t.files.h3}</h3>
+          <p>{t.files.p}</p>
+          <div class="panel panel--device" role="img" aria-label={files.map(([path]) => path).join(', ')}>
+            <div class="stage stage--fade-br">
+              <div class="at-corner" style="--ax:24px;--ay:28px" aria-hidden="true">
+                <div class="ui ui-panel ui-win" data-ui="window" data-ui-opts='{"compact":true}'>
+                  <div class="ui-win__bar">
+                    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="ui-win__crumb">Forge Lab</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain">{t.files.status}</span>
+                  </div>
+                  <div class="ui-win__body">
+                    <div class="ui-win__main">
+                      <ul class="ui-win__rows">
+                        {files.map(([path, what, size]) => (
+                          <li class="ui-win__row"><span class="ui-win__file" set:html={fileIcon} /><span class="ui-win__who">{path}</span><span class="ui-win__sub">{what}</span><span class="ui-win__st">{size}</span></li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

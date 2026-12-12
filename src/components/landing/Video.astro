@@ -1,0 +1,36 @@
+---
+import Wizard from './Wizard.astro';
+import { landing, type Lang } from '../../i18n/landing';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = landing[lang];
+---
+<section class="section" id="video" aria-labelledby="video-h">
+  <div class="wrap">
+    <div class="grid app-head">
+      <h2 class="span-5" id="video-h">{t.video.h2}</h2>
+      <p class="span-6 start-7">{t.video.p}</p>
+    </div>
+    <div class="grid video__grid">
+      <div class="span-6 times" id="times">
+        <h3 class="times__title">{t.times.h2}</h3>
+        <div class="times__list" data-moment="counter-rolls">
+          {t.times.figures.map((figure) => (
+            <div class="times__figure">
+              <p class="t-stat">{figure.value} {figure.unit}</p>
+              <p class="times__label">{figure.label}</p>
+            </div>
+          ))}
+        </div>
+        <p class="times__note" id="fn1">{t.times.note}</p>
+      </div>
+      <div class="span-6 start-7 media-frame" data-slot="video">
+        <Wizard locale={lang} mode="static" step="review" label={t.video.poster} />
+      </div>
+    </div>
+  </div>
+</section>
