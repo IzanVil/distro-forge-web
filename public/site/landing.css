@@ -172,7 +172,7 @@ html[data-theme='dark'] .iso-card__tick { color: #74c995; }
 .footer__legal { flex-wrap: wrap; gap: 8px 24px; }
 
 @media (max-width: 1023px) {
-  .compare__head { display: none; }
+  .compare__head { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .compare__row { grid-template-columns: 1fr; gap: 6px; padding-block: 12px; }
   .compare__row > * { grid-column: 1 / -1; }
   .compare__cell { display: block; }
