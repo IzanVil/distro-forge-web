@@ -61,6 +61,7 @@ export interface LandingCopy {
     steps: { h3: string; p: string }[];
     copy: string;
     copied: string;
+    copyFailed: string;
     guide: string;
   };
   faq: { h2: string; p: string; link: string; items: { q: string; a: string }[] };
@@ -244,6 +245,7 @@ export const landing: Record<Lang, LandingCopy> = {
       ],
       copy: 'Copy the commands',
       copied: 'Copied',
+      copyFailed: 'Could not copy. Select the commands and copy them by hand.',
       guide: 'Read the install guide',
     },
     faq: {
@@ -455,6 +457,7 @@ export const landing: Record<Lang, LandingCopy> = {
       ],
       copy: 'Copiar las órdenes',
       copied: 'Copiadas',
+      copyFailed: 'No se pudieron copiar. Selecciona las órdenes y cópialas a mano.',
       guide: 'Leer la guía de instalación',
     },
     faq: {
