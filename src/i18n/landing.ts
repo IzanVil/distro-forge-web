@@ -123,10 +123,10 @@ export const landing: Record<Lang, LandingCopy> = {
       lead: 'Choose a desktop, packages and settings in a seven-step wizard. Distro Forge writes the live-build files, builds the image in rootless Podman and boots it in QEMU.',
       secondary: 'Watch a build',
       fact: 'A KDE Plasma image takes 16 minutes with a warm cache, boot test included.¹',
-      art: 'The Distro Forge wizard on its Desktop step, with a finished 3.2 GB ISO that passed its boot test',
+      art: 'The Distro Forge wizard on its Desktop step, with a finished 3.2\u00a0GB ISO that passed its boot test',
       card: {
         title: 'distro-forge-amd64.iso',
-        size: '3.2 GB',
+        size: '3.2\u00a0GB',
         steps: ['Built in Podman', 'Booted in QEMU', 'Ready to download'],
         status: 'Passed',
       },
@@ -166,7 +166,7 @@ export const landing: Record<Lang, LandingCopy> = {
         ],
         toggle: {
           label: 'Include non-free firmware',
-          sub: 'Wi-Fi, graphics and sound, about 500 MB',
+          sub: 'Wi-Fi, graphics and sound, about 500\u00a0MB',
         },
       },
       files: {
@@ -236,7 +236,7 @@ export const landing: Record<Lang, LandingCopy> = {
     },
     install: {
       h2: 'Install on Fedora or Ubuntu 26.04',
-      p: 'Distro Forge needs Node.js 22.18, pnpm 10, Podman, QEMU 9.1, KVM, ShellCheck and 20 GB of free space.',
+      p: 'Distro Forge needs Node.js 22.18, pnpm 10, Podman, QEMU 9.1, KVM, ShellCheck and 20\u00a0GB of free space.',
       steps: [
         { h3: 'Install what it needs', p: 'From your distribution, plus pnpm from pnpm.io.' },
         { h3: 'Get the code', p: 'Clone the repository and install its packages.' },
@@ -334,10 +334,10 @@ export const landing: Record<Lang, LandingCopy> = {
       lead: 'Elige escritorio, paquetes y ajustes en un asistente de siete pasos. Distro Forge escribe los ficheros de live-build, construye la imagen en Podman sin root y la arranca en QEMU.',
       secondary: 'Ver una build',
       fact: 'Una imagen con KDE Plasma tarda 16 minutos con la caché llena, prueba de arranque incluida.¹',
-      art: 'El asistente de Distro Forge en el paso Escritorio, con una ISO de 3,2 GB terminada que pasó su prueba de arranque',
+      art: 'El asistente de Distro Forge en el paso Escritorio, con una ISO de 3,2\u00a0GB terminada que pasó su prueba de arranque',
       card: {
         title: 'distro-forge-amd64.iso',
-        size: '3,2 GB',
+        size: '3,2\u00a0GB',
         steps: ['Construida en Podman', 'Arrancada en QEMU', 'Lista para descargar'],
         status: 'Superada',
       },
@@ -377,7 +377,7 @@ export const landing: Record<Lang, LandingCopy> = {
         ],
         toggle: {
           label: 'Incluir firmware no libre',
-          sub: 'Wi-Fi, gráficos y sonido, unos 500 MB',
+          sub: 'Wi-Fi, gráficos y sonido, unos 500\u00a0MB',
         },
       },
       files: {
@@ -447,7 +447,7 @@ export const landing: Record<Lang, LandingCopy> = {
     },
     install: {
       h2: 'Instalar en Fedora o Ubuntu 26.04',
-      p: 'Distro Forge necesita Node.js 22.18, pnpm 10, Podman, QEMU 9.1, KVM, ShellCheck y 20 GB libres.',
+      p: 'Distro Forge necesita Node.js 22.18, pnpm 10, Podman, QEMU 9.1, KVM, ShellCheck y 20\u00a0GB libres.',
       steps: [
         { h3: 'Instala lo que necesita', p: 'Desde tu distribución, y pnpm desde pnpm.io.' },
         { h3: 'Descarga el código', p: 'Clona el repositorio e instala sus paquetes.' },

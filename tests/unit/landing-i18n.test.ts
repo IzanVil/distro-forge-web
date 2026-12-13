@@ -39,3 +39,8 @@ describe('landing copy', () => {
     for (const lang of ['en', 'es'] as const) expect(strings(landing[lang]).join(' ')).not.toMatch(/@[a-z0-9-]+\.[a-z]/i);
   });
 });
+
+test('keeps every size on one line with its number', () => {
+  const loose = strings(landing).filter((text) => /\d (?:B|KB|MB|GB)\b/.test(text));
+  expect(loose).toEqual([]);
+});
