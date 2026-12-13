@@ -40,7 +40,7 @@ const commands = ['git clone https://github.com/IzanVil/distro-forge.git', 'cd d
             ))}
           </div>
           {hosts.map(([, name, line]) => (
-            <pre class="install__cmd"><code><span class="install__host">{name}</span>{line}</code></pre>
+            <pre translate="no" class="install__cmd"><code><span class="install__host">{name}</span>{line}</code></pre>
           ))}
         </div>
       </li>
@@ -49,7 +49,7 @@ const commands = ['git clone https://github.com/IzanVil/distro-forge.git', 'cd d
         <h3>{t.steps[1]!.h3}</h3>
         <p>{t.steps[1]!.p}</p>
         <div class="panel install__panel">
-          <pre class="install__cmd" id="install-commands"><code>{commands.join('\n')}</code></pre>
+          <pre translate="no" class="install__cmd" id="install-commands"><code>{commands.join('\n')}</code></pre>
           <button class="btn btn--secondary install__copy" type="button" data-copy="install-commands" data-copied={t.copied} data-failed={t.copyFailed} hidden>{t.copy}</button>
           <span class="sr-only" aria-live="polite" data-copy-status></span>
         </div>
@@ -59,8 +59,8 @@ const commands = ['git clone https://github.com/IzanVil/distro-forge.git', 'cd d
         <h3>{t.steps[2]!.h3}</h3>
         <p>{t.steps[2]!.p}</p>
         <div class="panel install__panel">
-          <pre class="install__cmd"><code>pnpm start</code></pre>
-          <pre class="install__out"><code>Distro Forge is running on http://127.0.0.1:8484</code></pre>
+          <pre translate="no" class="install__cmd"><code>pnpm start</code></pre>
+          <pre translate="no" class="install__out"><code>Distro Forge is running on http://127.0.0.1:8484</code></pre>
           <a class="link" href={`${home}docs/install/`}>{t.guide}</a>
         </div>
       </li>

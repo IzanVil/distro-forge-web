@@ -16,6 +16,8 @@ const { locale, mode, step, label } = Astro.props;
 const snapshot = locale === 'es' ? es : en;
 const first: Step = snapshot.steps.find((item) => item.id === step) ?? snapshot.steps[0]!;
 const relevel = (html: string) => html.replace(/<h([1-4])(?=[\s>])/g, (_, level: string) => `<h${level} aria-level="${Number(level) + 2}"`);
+const keepCode = (html: string) => html.replace(/<pre(?=[\s>])/g, '<pre translate="no"');
+const prepare = (html: string) => keepCode(relevel(html));
 const isStatic = mode === 'static';
 ---
 <df-wizard locale={locale} mode={mode} step={first.id} role={isStatic ? 'img' : undefined} aria-label={isStatic ? label : undefined}>
@@ -33,14 +35,14 @@ const isStatic = mode === 'static';
       }
     </style>
     <div class="df-frame" inert={isStatic}>
-      <Fragment set:html={relevel(first.html)} />
+      <Fragment set:html={prepare(first.html)} />
     </div>
   </template>
   {
     !isStatic &&
       snapshot.steps.map((item) => (
         <template data-step={item.id} data-route={item.route}>
-          <Fragment set:html={relevel(item.html)} />
+          <Fragment set:html={prepare(item.html)} />
         </template>
       ))
   }

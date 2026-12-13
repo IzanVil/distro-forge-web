@@ -15,7 +15,7 @@ const sections = [`${home}docs/`, `${home}news/`];
 const current = (href: string) => (sections.some((section) => href.startsWith(section) && path.startsWith(section)) ? 'true' : undefined);
 ---
 <div class="df-header">
-  <a class="df-header__logo" href={home}><img src={`${base}favicon.svg`} alt="" width="26" height="26" />Distro Forge</a>
+  <a class="df-header__logo" translate="no" href={home}><img src={`${base}favicon.svg`} alt="" width="26" height="26" />Distro Forge</a>
   <nav class="df-header__links" aria-label={t.nav.main}>
     {navLinks(lang, base).map(([href, label]) => (
       <a href={href} aria-current={current(href)}>{label}</a>
