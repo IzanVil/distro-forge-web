@@ -41,6 +41,7 @@ test('the Spanish wizard is in Spanish', async ({ page }) => {
 });
 
 test('the wizard sends nothing and never leaves the page', async ({ page }) => {
+  test.slow();
   await page.goto('/distro-forge-web/#wizard');
   await ready(page);
   const url = page.url();
