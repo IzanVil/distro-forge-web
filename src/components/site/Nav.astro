@@ -58,3 +58,14 @@ const groups = [
     </button>
   </div>
 </header>
+<script>
+  const nav = document.querySelector<HTMLElement>('header.nav');
+  if (nav !== null) {
+    const shut = () => {
+      const open = nav.classList.contains('is-open');
+      for (const part of document.querySelectorAll<HTMLElement>('body > main, body > footer')) part.inert = open;
+    };
+    new MutationObserver(shut).observe(nav, { attributes: true, attributeFilter: ['class'] });
+    shut();
+  }
+</script>
