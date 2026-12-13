@@ -84,6 +84,8 @@ export interface LandingCopy {
   };
 }
 
+export const measuredOn = '2026-12-05';
+
 export const landing: Record<Lang, LandingCopy> = {
   en: {
     meta: {
@@ -205,7 +207,7 @@ export const landing: Record<Lang, LandingCopy> = {
         { value: '945', unit: 'MB', label: 'is the size of the minimal ISO' },
         { value: '3.2', unit: 'GB', label: 'is the size of the KDE Plasma ISO' },
       ],
-      note: '¹ Measured on 2026-12-05 on Fedora with KVM and a warm package cache, non-free firmware included. The first build, with an empty cache, takes longer.',
+      note: '¹ Measured on {date} on Fedora with KVM and a warm package cache, non-free firmware included. The first build, with an empty cache, takes longer.',
     },
     desktops: {
       h2: 'KDE Plasma, GNOME, Xfce or no desktop',
@@ -294,7 +296,7 @@ export const landing: Record<Lang, LandingCopy> = {
       security: 'Security',
       copyright: '© 2026 Izan Vilchez Alcantara. Distro Forge is free software under the GNU GPL version 3.',
       trademarks: 'Product names and logos are trademarks of their owners.',
-      footnote: '¹ Measured on 2026-12-05 on Fedora with KVM and a warm package cache.',
+      footnote: '¹ Measured on {date} on Fedora with KVM and a warm package cache.',
     },
   },
   es: {
@@ -417,7 +419,7 @@ export const landing: Record<Lang, LandingCopy> = {
         { value: '945', unit: 'MB', label: 'ocupa la ISO mínima' },
         { value: '3,2', unit: 'GB', label: 'ocupa la ISO con KDE Plasma' },
       ],
-      note: '¹ Medido el 2026-12-05 en Fedora con KVM y la caché de paquetes llena, con firmware no libre. La primera build, con la caché vacía, tarda más.',
+      note: '¹ Medido el {date} en Fedora con KVM y la caché de paquetes llena, con firmware no libre. La primera build, con la caché vacía, tarda más.',
     },
     desktops: {
       h2: 'KDE Plasma, GNOME, Xfce o sin escritorio',
@@ -506,7 +508,7 @@ export const landing: Record<Lang, LandingCopy> = {
       security: 'Seguridad',
       copyright: '© 2026 Izan Vilchez Alcantara. Distro Forge es software libre con la GNU GPL versión 3.',
       trademarks: 'Los nombres y logos de productos son marcas de sus dueños.',
-      footnote: '¹ Medido el 2026-12-05 en Fedora con KVM y la caché de paquetes llena.',
+      footnote: '¹ Medido el {date} en Fedora con KVM y la caché de paquetes llena.',
     },
   },
 };

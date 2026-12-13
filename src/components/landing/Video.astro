@@ -1,5 +1,6 @@
 ---
-import { landing, type Lang } from '../../i18n/landing';
+import { landing, measuredOn, type Lang } from '../../i18n/landing';
+import { formatDate } from '../../lib/notes';
 
 interface Props {
   lang: Lang;
@@ -27,7 +28,7 @@ const small = '(max-width: 900px)';
             </div>
           ))}
         </div>
-        <p class="times__note" id="fn1">{t.times.note}</p>
+        <p class="times__note" id="fn1">{t.times.note.replace('{date}', formatDate(measuredOn, lang))}</p>
       </div>
       <div class="span-6 start-7 frame frame--photo video__frame" data-build-video>
         <video

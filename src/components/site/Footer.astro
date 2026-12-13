@@ -1,6 +1,7 @@
 ---
 import ThemeSelect from './ThemeSelect.astro';
-import { landing, type Lang } from '../../i18n/landing';
+import { landing, measuredOn, type Lang } from '../../i18n/landing';
+import { formatDate } from '../../lib/notes';
 import { footerColumns, homePath, installPath } from '../../i18n/links';
 
 interface Props {
@@ -52,7 +53,7 @@ const columns = footerColumns(lang, base);
       <div class="footer__legal">
         <span>{t.footer.copyright}</span>
         <span>{t.footer.trademarks}</span>
-        <span id="footnote">{t.footer.footnote}</span>
+        <span id="footnote">{t.footer.footnote.replace('{date}', formatDate(measuredOn, lang))}</span>
       </div>
     </div>
   </div>
