@@ -23,7 +23,7 @@ const spec = JSON.stringify({
         <p>{t.marker}</p>
       </div>
       <div class="span-6 start-7 panel how__panel">
-        <div class="dg" data-diagram role="img" aria-label={t.alt}><script type="application/json" set:html={spec} /></div>
+        <div class="dg" data-diagram role="img" aria-label={t.alt}><script type="application/json" set:html={spec} /><noscript><ol class="how__steps">{t.steps.map((step) => <li><b>{step.label}</b><span>{step.sub}</span></li>)}</ol></noscript></div>
       </div>
     </div>
   </div>

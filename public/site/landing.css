@@ -198,3 +198,5 @@ html[data-theme='dark'] .tab[aria-selected='true'] .ic-ink { filter: none; }
 .notfound > .wrap { justify-content: center; }
 .notfound__head { margin: 0; }
 .notfound__head .btn-row { margin-top: var(--s-4); }
+.how__steps { display: grid; gap: var(--s-3); margin: 0; padding: var(--s-5) var(--s-5) var(--s-5) calc(var(--s-5) + 1.2em); }
+.how__steps span { display: block; color: var(--muted); }
