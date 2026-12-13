@@ -46,3 +46,12 @@ test('under reduced motion the build video waits, with its controls', async ({ b
   expect(await video.evaluate((v: HTMLVideoElement) => v.paused && v.controls)).toBe(true);
   await context.close();
 });
+
+test('the product menu holds a picture card that leads to the build video', async ({ page }) => {
+  await page.goto('/distro-forge-web/');
+  const card = page.locator('.nav__menu a.menu-card');
+  await expect(card).toHaveAttribute('href', '/distro-forge-web/#video');
+  await expect(card.locator('img')).toHaveAttribute('alt', t.nav.card.alt);
+  await expect(card).toContainText(t.nav.card.title);
+  await expect(card).toContainText(t.nav.card.line);
+});

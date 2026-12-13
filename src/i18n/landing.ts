@@ -19,6 +19,7 @@ export interface LandingCopy {
     build: string;
     see: string;
     links: { wizard: Link; checks: Link; how: Link; video: Link; times: Link; desktops: Link };
+    card: { title: string; line: string; alt: string };
     compare: string;
     docs: string;
     news: string;
@@ -101,6 +102,11 @@ export const landing: Record<Lang, LandingCopy> = {
         video: { label: 'Build video', hint: 'A KDE Plasma build, sped up' },
         times: { label: 'Build times', hint: 'Measured on Fedora with KVM' },
         desktops: { label: 'Desktops', hint: 'KDE Plasma, GNOME and Xfce' },
+      },
+      card: {
+        title: 'Watch a real build',
+        line: 'From the wizard to a booted desktop',
+        alt: 'The Distro Forge build screen after a KDE Plasma build, with the boot test passed',
       },
       compare: 'Compare',
       docs: 'Docs',
@@ -300,6 +306,11 @@ export const landing: Record<Lang, LandingCopy> = {
         video: { label: 'Vídeo de una build', hint: 'Una build de KDE Plasma, acelerada' },
         times: { label: 'Tiempos de build', hint: 'Medidos en Fedora con KVM' },
         desktops: { label: 'Escritorios', hint: 'KDE Plasma, GNOME y Xfce' },
+      },
+      card: {
+        title: 'Mira una build real',
+        line: 'Del asistente a un escritorio arrancado',
+        alt: 'La pantalla de build de Distro Forge tras una build de KDE Plasma, con la prueba de arranque superada',
       },
       compare: 'Comparar',
       docs: 'Docs',
