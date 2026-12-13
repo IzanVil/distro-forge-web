@@ -17,3 +17,14 @@ test('every image below the first screen is written to load lazily', async ({ pa
     expect(eager, path).toEqual([]);
   }
 });
+
+for (const [scale, file] of [[1, 'build-720.webm'], [2, 'build-1280.webm']] as const) {
+  test(`a desktop screen at ${scale}x pixel density plays ${file}`, async ({ browser }) => {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: scale });
+    await page.goto('/distro-forge-web/');
+    const video = page.locator('#video video');
+    await video.scrollIntoViewIfNeeded();
+    await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentSrc)).toMatch(new RegExp(`/${file}$`));
+    await page.close();
+  });
+}

@@ -9,7 +9,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = landing[lang];
 const media = `${import.meta.env.BASE_URL}media/video/`;
-const small = '(max-width: 900px)';
+const small = '(max-width: 900px), (max-resolution: 1.5dppx)';
 ---
 <section class="section" id="video" aria-labelledby="video-h">
   <div class="wrap">
