@@ -9,6 +9,7 @@ export default defineConfig({
     starlight({
       title: 'Distro Forge',
       disable404Route: true,
+      head: [{ tag: 'meta', attrs: { property: 'og:image', content: 'https://izanvil.github.io/distro-forge-web/share.jpg' } }],
       logo: { src: './public/favicon.svg', alt: 'Distro Forge' },
       favicon: '/favicon.svg',
       components: {
