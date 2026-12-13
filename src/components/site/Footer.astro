@@ -32,7 +32,7 @@ const columns = footerColumns(lang, base);
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" translate="no" href={home}><img class="nav__ring" src={`${base}favicon.svg`} alt="" width="26" height="26" />Distro Forge</a>
+          <a class="nav__logo" translate="no" href={home}><img class="nav__ring" src={`${base}favicon.svg`} alt="" width="26" height="26" loading="lazy" decoding="async" />Distro Forge</a>
           <p class="footer__lede">{t.footer.lede}</p>
         </div>
         {columns.map((column) => (

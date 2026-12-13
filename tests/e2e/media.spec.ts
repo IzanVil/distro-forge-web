@@ -63,6 +63,7 @@ test('each desktop tab carries the real logo of its desktop', async ({ page }) =
     const logo = page.locator('#desktops').getByRole('tab', { name: item.name }).locator('img');
     await expect(logo).toHaveAttribute('src', new RegExp(`/assets/icons/${logos[i]}$`));
     await expect(logo).toHaveAttribute('alt', '');
+    await logo.scrollIntoViewIfNeeded();
     await expect.poll(() => logo.evaluate((img: HTMLImageElement) => (img.complete ? img.naturalWidth : 0))).toBeGreaterThan(0);
   }
 });

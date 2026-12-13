@@ -31,7 +31,7 @@ const media = `${import.meta.env.BASE_URL}media/desktops/`;
               aria-selected={i === 0 ? 'true' : 'false'}
               aria-controls={`desktop-panel-${i} desktop-shot-${i}`}
             >
-              <img class={files[i].logoClass} src={`${icons}${files[i].logo}.svg`} alt="" width={files[i].size[0]} height={files[i].size[1]} />
+              <img class={files[i].logoClass} src={`${icons}${files[i].logo}.svg`} alt="" width={files[i].size[0]} height={files[i].size[1]} loading="lazy" decoding="async" />
               {item.name}
             </button>
           ))}

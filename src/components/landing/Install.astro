@@ -36,7 +36,7 @@ const commands = ['git clone https://github.com/IzanVil/distro-forge.git', 'cd d
         <div class="panel install__panel">
           <div class="install__icons">
             {icons.map(([file, name, width]) => (
-              <img class="ic ic-40" src={`${base}assets/icons/${file}.svg`} alt={name} width={width} height="40" />
+              <img class="ic ic-40" src={`${base}assets/icons/${file}.svg`} alt={name} width={width} height="40" loading="lazy" decoding="async" />
             ))}
           </div>
           {hosts.map(([, name, line]) => (
