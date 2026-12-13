@@ -50,7 +50,7 @@ export interface LandingCopy {
     files: Card & { status: string };
   };
   how: { h2: string; p: string; marker: string; alt: string; steps: { label: string; sub: string }[] };
-  video: { h2: string; p: string; poster: string };
+  video: { h2: string; p: string; label: string; pause: string; play: string };
   times: { h2: string; figures: { value: string; unit: string; label: string }[]; note: string };
   desktops: { h2: string; p: string; label: string; items: { name: string; body: string; alt: string }[] };
   compare: { h2: string; p: string; tool: string; notStated: string };
@@ -185,7 +185,9 @@ export const landing: Record<Lang, LandingCopy> = {
     video: {
       h2: 'A KDE Plasma build, start to finish',
       p: 'Recorded on Fedora and sped up: the wizard, the build log and the first boot in QEMU.',
-      poster: 'The Review step of the Distro Forge wizard, before a KDE Plasma build',
+      label: 'A KDE Plasma build in the Distro Forge wizard, sped up, then the new ISO starting in QEMU',
+      pause: 'Pause the video',
+      play: 'Play the video',
     },
     times: {
       h2: 'ISO build times, measured',
@@ -199,7 +201,7 @@ export const landing: Record<Lang, LandingCopy> = {
     },
     desktops: {
       h2: 'KDE Plasma, GNOME, Xfce or no desktop',
-      p: 'Each desktop comes with its display manager. These are the live systems as they first start.',
+      p: 'Each desktop comes with its display manager. These are the live systems on their first start, untouched but for one open menu.',
       label: 'Desktops',
       items: [
         {
@@ -382,7 +384,9 @@ export const landing: Record<Lang, LandingCopy> = {
     video: {
       h2: 'Una build de KDE Plasma, de principio a fin',
       p: 'Grabada en Fedora y acelerada: el asistente, el log de la build y el primer arranque en QEMU.',
-      poster: 'El paso Revisar del asistente de Distro Forge, antes de una build de KDE Plasma',
+      label: 'Una build de KDE Plasma en el asistente de Distro Forge, acelerada, y la ISO nueva arrancando en QEMU',
+      pause: 'Pausar el vídeo',
+      play: 'Reproducir el vídeo',
     },
     times: {
       h2: 'Tiempos de build de la ISO, medidos',
@@ -396,7 +400,7 @@ export const landing: Record<Lang, LandingCopy> = {
     },
     desktops: {
       h2: 'KDE Plasma, GNOME, Xfce o sin escritorio',
-      p: 'Cada escritorio llega con su gestor de inicio de sesión. Estos son los sistemas live tal como arrancan la primera vez.',
+      p: 'Cada escritorio llega con su gestor de inicio de sesión. Estos son los sistemas live en su primer arranque, sin tocar salvo un menú abierto.',
       label: 'Escritorios',
       items: [
         {

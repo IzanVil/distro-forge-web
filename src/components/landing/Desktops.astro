@@ -1,5 +1,4 @@
 ---
-import Wizard from './Wizard.astro';
 import { landing, type Lang } from '../../i18n/landing';
 
 interface Props {
@@ -8,12 +7,18 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = landing[lang].desktops;
+const files = [
+  { name: 'kde', focus: 'left' },
+  { name: 'gnome', focus: 'center' },
+  { name: 'xfce', focus: 'left' },
+];
+const media = `${import.meta.env.BASE_URL}media/desktops/`;
 ---
 <section class="section" id="desktops" aria-labelledby="desktops-h">
   <div class="wrap">
-    <div class="grid app-head">
-      <h2 class="span-5" id="desktops-h">{t.h2}</h2>
-      <div class="span-6 start-7 desktops__intro">
+    <div class="grid fill desktops__grid">
+      <div class="span-5 section-head desktops__text">
+        <h2 id="desktops-h">{t.h2}</h2>
         <p>{t.p}</p>
         <div class="tabs" role="tablist" aria-label={t.label}>
           {t.items.map((item, i) => (
@@ -29,10 +34,6 @@ const t = landing[lang].desktops;
             </button>
           ))}
         </div>
-      </div>
-    </div>
-    <div class="grid desktops__grid">
-      <div class="span-5 desktops__text">
         {t.items.map((item, i) => (
           <div class="desktops__panel" role="tabpanel" id={`desktop-panel-${i}`} aria-labelledby={`desktop-tab-${i}`} hidden={i !== 0}>
             <p>{item.body}</p>
@@ -41,9 +42,20 @@ const t = landing[lang].desktops;
       </div>
       <div class="span-6 start-7 frame frame--photo desktops__frame">
         {t.items.map((item, i) => (
-          <div class="frame__img desktops__shot" id={`desktop-shot-${i}`} data-slot={`desktop-${i}`} hidden={i !== 0}>
-            <Wizard locale={lang} mode="static" step="desktop" label={item.alt} />
-          </div>
+          <img
+            class="frame__img"
+            id={`desktop-shot-${i}`}
+            src={`${media}${files[i].name}-1024.webp`}
+            srcset={`${media}${files[i].name}-512.webp 512w, ${media}${files[i].name}-1024.webp 1024w`}
+            sizes="(max-width: 639px) 135vw, (min-width: 1024px) 66vw, 100vw"
+            style={`--focus: ${files[i].focus}`}
+            width="1024"
+            height="768"
+            alt={item.alt}
+            loading="lazy"
+            decoding="async"
+            hidden={i !== 0}
+          />
         ))}
       </div>
     </div>

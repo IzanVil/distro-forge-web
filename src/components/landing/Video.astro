@@ -1,5 +1,4 @@
 ---
-import Wizard from './Wizard.astro';
 import { landing, type Lang } from '../../i18n/landing';
 
 interface Props {
@@ -8,6 +7,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = landing[lang];
+const media = `${import.meta.env.BASE_URL}media/video/`;
+const small = '(max-width: 900px)';
 ---
 <section class="section" id="video" aria-labelledby="video-h">
   <div class="wrap">
@@ -28,9 +29,34 @@ const t = landing[lang];
         </div>
         <p class="times__note" id="fn1">{t.times.note}</p>
       </div>
-      <div class="span-6 start-7 media-frame" data-slot="video">
-        <Wizard locale={lang} mode="static" step="review" label={t.video.poster} />
+      <div class="span-6 start-7 frame frame--photo video__frame" data-build-video>
+        <video
+          class="frame__img"
+          aria-label={t.video.label}
+          poster={`${media}poster-1280.webp`}
+          width="1280"
+          height="800"
+          muted
+          loop
+          playsinline
+          controls
+          preload="none"
+        >
+          <source src={`${media}build-720.webm`} type="video/webm" media={small} />
+          <source src={`${media}build-720.mp4`} type="video/mp4" media={small} />
+          <source src={`${media}build-1280.webm`} type="video/webm" />
+          <source src={`${media}build-1280.mp4`} type="video/mp4" />
+        </video>
+        <button class="loop-pause" type="button" aria-label={t.video.pause} data-pause={t.video.pause} data-play={t.video.play} hidden>
+          <svg class="video__icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9" /><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9" /></svg>
+          <svg class="video__icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z" /></svg>
+        </button>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  import { mountBuildVideo } from '../../scripts/build-video';
+  mountBuildVideo();
+</script>
