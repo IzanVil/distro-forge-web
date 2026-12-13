@@ -60,9 +60,10 @@ html[data-type][data-theme='dark'] {
 .theme-select { position: relative; display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
 .theme-select__icon { width: 16px; height: 16px; flex: none; }
 .theme-select select {
-  appearance: none; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: inherit;
+  appearance: none; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg); color: var(--ink);
   font: inherit; font-size: 14px; min-height: 44px; padding: 0 14px;
 }
+.theme-select option { background-color: var(--bg); color: var(--ink); }
 .theme-select select:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
 
 .hero__window df-wizard { --df-height: 86rem; zoom: 0.62; width: 100%; border: 0; }
