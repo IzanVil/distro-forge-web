@@ -49,11 +49,12 @@ test('on a phone the docs menu holds the landing nav words and the main action',
   await expect(menu.locator('a.df-action')).toBeVisible();
 });
 
-test('the theme menu paints its own ground so its options stay readable', async ({ page }) => {
+test('the theme menu gives its options their own colours so they stay readable', async ({ page }) => {
   await page.goto('/distro-forge-web/');
   const colours = await page.locator('[data-theme-select] select').first().evaluate((select) => {
     const option = select.querySelector('option')!;
-    return [getComputedStyle(select).backgroundColor, getComputedStyle(option).backgroundColor, getComputedStyle(option).color];
+    return [getComputedStyle(option).backgroundColor, getComputedStyle(option).color, getComputedStyle(select).color];
   });
   for (const colour of colours) expect(colour).not.toBe('rgba(0, 0, 0, 0)');
+  expect(colours[0]).not.toBe(colours[1]);
 });
