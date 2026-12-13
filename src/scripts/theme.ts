@@ -29,6 +29,13 @@ function setTheme(theme: 'light' | 'dark'): void {
   if (root.dataset.tone !== undefined) root.dataset.tone = theme;
 }
 
+function paintBar(choice: ThemeChoice): void {
+  const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
+  for (const meta of metas) meta.dataset.own ??= meta.content;
+  const colour = metas.find((meta) => meta.media.includes(choice))?.dataset.own;
+  for (const meta of metas) meta.content = colour ?? meta.dataset.own ?? meta.content;
+}
+
 export function storedTheme(): ThemeChoice {
   const value = read();
   return value === 'light' || value === 'dark' ? value : 'auto';
@@ -37,12 +44,14 @@ export function storedTheme(): ThemeChoice {
 export function applyTheme(choice: ThemeChoice): void {
   write(choice === 'auto' ? '' : choice);
   setTheme(choice === 'auto' ? systemTheme() : choice);
+  paintBar(choice);
   for (const select of document.querySelectorAll<HTMLSelectElement>('[data-theme-select] select')) {
     select.value = choice;
   }
 }
 
 export function mountThemeSelect(): void {
+  paintBar(storedTheme());
   for (const select of document.querySelectorAll<HTMLSelectElement>('[data-theme-select] select')) {
     select.value = storedTheme();
     select.addEventListener('change', () => applyTheme(select.value as ThemeChoice));

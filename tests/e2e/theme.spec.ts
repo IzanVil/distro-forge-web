@@ -55,3 +55,16 @@ test('fonts load from the site itself', async ({ page }) => {
   expect(fonts.some((u) => /archivo/i.test(u))).toBe(true);
   expect(fonts.some((u) => /martian-mono/i.test(u))).toBe(true);
 });
+
+test('a chosen theme gives the browser bar its colour, after a reload too', async ({ browser }) => {
+  const page = await browser.newPage({ colorScheme: 'light' });
+  await page.goto('/distro-forge-web/');
+  await page.locator('[data-theme-select] select').first().selectOption('dark');
+  const bar = () => page.locator('meta[name="theme-color"]').evaluateAll((metas) => metas.map((meta) => meta.getAttribute('content')));
+  expect(await bar()).toEqual(['#161b22', '#161b22']);
+  await page.reload();
+  expect(await bar()).toEqual(['#161b22', '#161b22']);
+  await page.locator('[data-theme-select] select').first().selectOption('auto');
+  expect(await bar()).toEqual(['#e7eaee', '#161b22']);
+  await page.close();
+});
