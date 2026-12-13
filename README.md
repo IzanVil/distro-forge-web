@@ -15,6 +15,20 @@ It needs Node.js 22.23.4 or newer and pnpm 10.
 
 The browser tests need Playwright's Chromium: `pnpm exec playwright install --only-shell chromium`.
 
+## Publishing
+
+Every push to `main` builds the site, runs `pnpm check` and publishes it to GitHub Pages. The news pages read the releases of `IzanVil/distro-forge` at build time, so the site is rebuilt when a release is published there too: the `Notify the website` workflow of `distro-forge` sends a `distro-forge-release` event that starts the deploy. It needs a token, made once:
+
+1. On GitHub, open Settings, Developer settings, Personal access tokens, Fine-grained tokens, and choose Generate new token.
+2. Under Repository access choose Only select repositories and pick `IzanVil/distro-forge-web`.
+3. Under Permissions, set Contents to Read and write. Nothing else is needed.
+4. Pick an expiry date, generate the token and copy it.
+5. In `IzanVil/distro-forge`, open Settings, Secrets and variables, Actions, and add a repository secret named `SITE_DISPATCH_TOKEN` with the token as its value.
+
+Without the secret the workflow says so and succeeds, and the news pages update on the next push to `main` or a run of `Deploy` started by hand. When the token expires, make a new one and replace the secret.
+
+Release notes are written in two parts, `## English` and then `## Español`; the site shows each part in its language, and the English notes with a note on Spanish pages when a release has no Spanish part.
+
 ## License
 
 The website is free software under the [GNU General Public License, version 3](LICENSE), with the additional terms in [NOTICE](NOTICE): a modified version keeps the line "Based on the Distro Forge website by Izan Vilchez Alcantara", says that it is not the original, and cannot be called Distro Forge. The files in `public/assets` that come from Taste Skill keep their MIT license.
