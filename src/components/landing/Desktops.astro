@@ -8,10 +8,11 @@ interface Props {
 const { lang } = Astro.props;
 const t = landing[lang].desktops;
 const files = [
-  { name: 'kde', focus: 'left' },
-  { name: 'gnome', focus: 'center' },
-  { name: 'xfce', focus: 'left' },
+  { name: 'kde', focus: 'left', logo: 'kde', logoClass: 'ic ic-20', size: [20, 20] },
+  { name: 'gnome', focus: 'center', logo: 'gnome-icon', logoClass: 'ic ic-20 ic-ink', size: [17, 20] },
+  { name: 'xfce', focus: 'left', logo: 'xfce', logoClass: 'ic ic-20 ic-wide', size: [26, 14] },
 ];
+const icons = `${import.meta.env.BASE_URL}assets/icons/`;
 const media = `${import.meta.env.BASE_URL}media/desktops/`;
 ---
 <section class="section" id="desktops" aria-labelledby="desktops-h">
@@ -30,6 +31,7 @@ const media = `${import.meta.env.BASE_URL}media/desktops/`;
               aria-selected={i === 0 ? 'true' : 'false'}
               aria-controls={`desktop-panel-${i} desktop-shot-${i}`}
             >
+              <img class={files[i].logoClass} src={`${icons}${files[i].logo}.svg`} alt="" width={files[i].size[0]} height={files[i].size[1]} />
               {item.name}
             </button>
           ))}

@@ -135,6 +135,7 @@ html[data-theme='dark'] .iso-card__tick { color: #74c995; }
 .desktops__grid { align-items: stretch; }
 .desktops__text { margin: 0; align-self: start; align-content: start; }
 .desktops__text .tabs { margin-top: var(--s-2); }
+.desktops__text .tab { display: inline-flex; align-items: center; gap: var(--s-2); }
 .desktops__panel p { margin: 0; max-width: 46ch; }
 .desktops__frame { --ratio: 75%; }
 .desktops__frame > .frame__img { object-position: var(--focus, center); }
@@ -191,3 +192,5 @@ html[data-theme='dark'] .iso-card__tick { color: #74c995; }
 @media (min-width: 1024px) and (max-width: 1151px) { .nav__item--source { display: none; } }
 .nav__menu .menu-card { align-content: start; }
 html[data-theme='dark'] .ic-ink { filter: invert(1); }
+.tab[aria-selected='true'] .ic-ink { filter: invert(1); }
+html[data-theme='dark'] .tab[aria-selected='true'] .ic-ink { filter: none; }

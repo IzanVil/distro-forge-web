@@ -55,3 +55,14 @@ test('the product menu holds a picture card that leads to the build video', asyn
   await expect(card).toContainText(t.nav.card.title);
   await expect(card).toContainText(t.nav.card.line);
 });
+
+test('each desktop tab carries the real logo of its desktop', async ({ page }) => {
+  await page.goto('/distro-forge-web/');
+  const logos = ['kde.svg', 'gnome-icon.svg', 'xfce.svg'];
+  for (const [i, item] of t.desktops.items.entries()) {
+    const logo = page.locator('#desktops').getByRole('tab', { name: item.name }).locator('img');
+    await expect(logo).toHaveAttribute('src', new RegExp(`/assets/icons/${logos[i]}$`));
+    await expect(logo).toHaveAttribute('alt', '');
+    await expect.poll(() => logo.evaluate((img: HTMLImageElement) => (img.complete ? img.naturalWidth : 0))).toBeGreaterThan(0);
+  }
+});
