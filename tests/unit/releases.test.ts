@@ -71,3 +71,10 @@ test('sends the token when there is one', async () => {
   await fetchReleases('IzanVil/distro-forge', 'secret', fetchImpl);
   expect(seen?.get('authorization')).toBe('Bearer secret');
 });
+
+test('release notes never load pictures or run markup from GitHub', async () => {
+  const { renderNotes } = await import('../../src/lib/notes');
+  const html = renderNotes('![Wizard](https://github.com/user-attachments/assets/shot.png)\n\n<img src="https://example.com/x.png"><script>alert(1)</script>');
+  expect(html).not.toMatch(/<img|<script/);
+  expect(html).toContain('<a href="https://github.com/user-attachments/assets/shot.png">Wizard</a>');
+});
