@@ -1,0 +1,24 @@
+---
+import { landing, type Lang } from '../../i18n/landing';
+import { homePath, installPath } from '../../i18n/links';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = landing[lang].notFound;
+const base = import.meta.env.BASE_URL;
+---
+<section class="section notfound" aria-labelledby="notfound-h">
+  <div class="wrap">
+    <div class="section-head notfound__head">
+      <h1 id="notfound-h">{t.h1}</h1>
+      <p>{t.p}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={homePath(lang, base)}>{t.home}</a>
+        <a class="btn btn--secondary" href={installPath(lang, base)}>{t.docs}</a>
+      </div>
+    </div>
+  </div>
+</section>

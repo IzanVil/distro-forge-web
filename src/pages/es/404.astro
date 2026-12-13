@@ -1,0 +1,8 @@
+---
+import Landing from '../../layouts/Landing.astro';
+import NotFound from '../../components/site/NotFound.astro';
+import { landing } from '../../i18n/landing';
+---
+<Landing lang="es" title={landing.es.notFound.title} noindex>
+  <NotFound lang="es" />
+</Landing>

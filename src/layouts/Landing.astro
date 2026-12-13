@@ -8,9 +8,11 @@ import { landing, type Lang } from '../i18n/landing';
 interface Props {
   lang: Lang;
   path?: string;
+  title?: string;
+  noindex?: boolean;
 }
 
-const { lang, path = '' } = Astro.props;
+const { lang, path = '', title, noindex = false } = Astro.props;
 const t = landing[lang];
 const base = import.meta.env.BASE_URL;
 const asset = (file: string) => `${base}assets/${file}`;
@@ -50,12 +52,14 @@ const moments = ['counter-rolls', 'line-carries-colour'];
         document.documentElement.dataset.tone = theme;
       })();
     </script>
-    <title>{t.meta.title}</title>
+    <slot name="head" />
+    <title>{title ? `${title} | Distro Forge` : t.meta.title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={t.meta.description} />
-    <link rel="canonical" href={lang === 'en' ? enUrl : esUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="es" href={esUrl} />
-    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    {!noindex && <link rel="canonical" href={lang === 'en' ? enUrl : esUrl} />}
+    {!noindex && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {!noindex && <link rel="alternate" hreflang="es" href={esUrl} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={enUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={t.meta.title} />
     <meta property="og:description" content={t.meta.description} />

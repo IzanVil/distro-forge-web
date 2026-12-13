@@ -1,0 +1,14 @@
+---
+import Landing from '../layouts/Landing.astro';
+import NotFound from '../components/site/NotFound.astro';
+import { landing } from '../i18n/landing';
+
+const base = import.meta.env.BASE_URL;
+const spanish = `${base}es/`;
+---
+<Landing lang="en" title={landing.en.notFound.title} noindex>
+  <script is:inline slot="head" define:vars={{ spanish }}>
+    if (location.pathname.startsWith(spanish) && location.pathname !== `${spanish}404/`) location.replace(`${spanish}404/`);
+  </script>
+  <NotFound lang="en" />
+</Landing>

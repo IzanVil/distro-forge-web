@@ -194,3 +194,6 @@ html[data-theme='dark'] .iso-card__tick { color: #74c995; }
 html[data-theme='dark'] .ic-ink { filter: invert(1); }
 .tab[aria-selected='true'] .ic-ink { filter: invert(1); }
 html[data-theme='dark'] .tab[aria-selected='true'] .ic-ink { filter: none; }
+.notfound > .wrap { justify-content: center; }
+.notfound__head { margin: 0; }
+.notfound__head .btn-row { margin-top: var(--s-4); }

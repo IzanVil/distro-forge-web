@@ -8,6 +8,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Distro Forge',
+      disable404Route: true,
       logo: { src: './public/favicon.svg', alt: 'Distro Forge' },
       favicon: '/favicon.svg',
       components: {

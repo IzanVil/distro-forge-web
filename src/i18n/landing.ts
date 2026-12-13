@@ -66,6 +66,7 @@ export interface LandingCopy {
   faq: { h2: string; p: string; link: string; items: { q: string; a: string }[] };
   close: { h2: string; p: string };
   news: { title: string; lead: string; published: string; github: string; onlyEnglish: string };
+  notFound: { title: string; h1: string; p: string; home: string; docs: string };
   footer: {
     lede: string;
     product: string;
@@ -272,6 +273,13 @@ export const landing: Record<Lang, LandingCopy> = {
       github: 'View this release on GitHub',
       onlyEnglish: 'The notes of this release are only in English.',
     },
+    notFound: {
+      title: 'Page not found',
+      h1: 'This page does not exist',
+      p: 'The address may be mistyped, or the page moved when the docs changed.',
+      home: 'Go to the home page',
+      docs: 'Read the docs',
+    },
     footer: {
       lede: 'A web wizard that builds Debian live ISOs and boot-tests them in QEMU.',
       product: 'Product',
@@ -475,6 +483,13 @@ export const landing: Record<Lang, LandingCopy> = {
       published: 'Publicada el {date}',
       github: 'Ver esta release en GitHub',
       onlyEnglish: 'Las notas de esta release solo están en inglés.',
+    },
+    notFound: {
+      title: 'Página no encontrada',
+      h1: 'Esta página no existe',
+      p: 'Puede que la dirección esté mal escrita o que la página se moviera al cambiar la documentación.',
+      home: 'Ir a la portada',
+      docs: 'Leer la documentación',
     },
     footer: {
       lede: 'Un asistente web que construye ISOs live de Debian y las prueba al arrancar en QEMU.',
