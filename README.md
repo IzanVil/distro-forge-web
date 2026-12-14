@@ -29,6 +29,10 @@ Without the secret the workflow says so and succeeds, and the news pages update 
 
 Release notes are written in two parts, `## English` and then `## Español`; the site shows each part in its language, and the English notes with a note on Spanish pages when a release has no Spanish part.
 
+## Security
+
+The `Audit` workflow runs `pnpm audit --audit-level high` every Monday and fails when a dependency has a high or critical vulnerability, so the maintainer gets an email.
+
 ## License
 
 The website is free software under the [GNU General Public License, version 3](LICENSE), with the additional terms in [NOTICE](NOTICE): a modified version keeps the line "Based on the Distro Forge website by Izan Vilchez Alcantara", says that it is not the original, and cannot be called Distro Forge. The files in `public/assets` that come from Taste Skill keep their MIT license.
