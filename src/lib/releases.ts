@@ -20,12 +20,18 @@ interface ApiRelease {
 
 export const REPO = 'IzanVil/distro-forge';
 
+function releaseName(release: ApiRelease): string {
+  const title = release.name?.trim();
+  if (title && title !== release.tag_name) return title;
+  return release.tag_name.replace(/^v(?=\d)/, '');
+}
+
 export function fromApi(list: ApiRelease[]): Release[] {
   return list
     .filter((r) => !r.draft && !r.prerelease && r.published_at !== null)
     .map((r) => ({
       tag: r.tag_name,
-      name: r.name || r.tag_name,
+      name: releaseName(r),
       publishedAt: r.published_at as string,
       body: r.body ?? '',
       url: r.html_url,

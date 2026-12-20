@@ -41,6 +41,22 @@ test('fails loudly when the API answers 403', async () => {
   await expect(fetchReleases('IzanVil/distro-forge', undefined, fakeFetch(403, 'rate limit exceeded'))).rejects.toThrow('GitHub releases API: 403');
 });
 
+test('shows a release by its version number, whether its title keeps the v of the tag, is missing, or is the plain number', async () => {
+  const fetchImpl = fakeFetch(200, [
+    rel('v0.2.4', '2026-12-20', { name: 'v0.2.4' }),
+    rel('v0.2.3', '2026-12-07', { name: '0.2.3' }),
+    rel('v0.2.2', '2026-12-06', { name: null as unknown as string }),
+  ]);
+  const releases = await fetchReleases('IzanVil/distro-forge', undefined, fetchImpl);
+  expect(releases.map((release) => release.name)).toEqual(['0.2.4', '0.2.3', '0.2.2']);
+});
+
+test('keeps a title that says more than the version', async () => {
+  const fetchImpl = fakeFetch(200, [rel('v0.3.0', '2026-12-21', { name: 'The free firmware release' })]);
+  const [release] = await fetchReleases('IzanVil/distro-forge', undefined, fetchImpl);
+  expect(release?.name).toBe('The free firmware release');
+});
+
 test('leaves out drafts and pre-releases and sorts newest first', async () => {
   const fetchImpl = fakeFetch(200, [
     rel('v0.2.2', '2026-12-06'),
