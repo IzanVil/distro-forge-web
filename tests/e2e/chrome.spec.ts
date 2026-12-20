@@ -66,3 +66,16 @@ for (const [lang, path] of [['en', ''], ['es', 'es/']] as const) {
     await expect(page.locator('.nav__expand').first()).toHaveAttribute('aria-label', t.nav.expand.replace('{label}', t.nav.product));
   });
 }
+
+for (const [lang, prefix] of [['en', ''], ['es', 'es/']] as const) {
+  test(`the footer of every ${lang === 'en' ? 'English' : 'Spanish'} page links to the privacy page, which loads`, async ({ page }) => {
+    const target = `/distro-forge-web/${prefix}docs/privacy/`;
+    for (const from of [`/distro-forge-web/${prefix}`, `/distro-forge-web/${prefix}docs/install/`]) {
+      await page.goto(from);
+      await expect(page.locator('footer').getByRole('link', { name: landing[lang].footer.privacy, exact: true })).toHaveAttribute('href', target);
+    }
+    const response = await page.goto(target);
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+}

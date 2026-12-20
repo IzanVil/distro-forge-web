@@ -6,6 +6,8 @@ export const homePath = (lang: Lang, base: string): string => (lang === 'en' ? b
 
 export const installPath = (lang: Lang, base: string): string => `${homePath(lang, base)}docs/install/`;
 
+export const privacyPath = (lang: Lang, base: string): string => `${homePath(lang, base)}docs/privacy/`;
+
 export const newsPath = (lang: Lang, base: string): string => `${homePath(lang, base)}news/`;
 
 export function navLinks(lang: Lang, base: string): [string, string][] {
@@ -47,6 +49,7 @@ export function footerColumns(lang: Lang, base: string): { title: string; links:
         [`${repo}/releases`, t.footer.releases],
         [`${repo}/blob/master/LICENSE`, t.footer.license],
         [`${repo}/blob/master/SECURITY.md`, t.footer.security],
+        [privacyPath(lang, base), t.footer.privacy],
       ],
     },
   ];

@@ -79,6 +79,7 @@ export interface LandingCopy {
     releases: string;
     license: string;
     security: string;
+    privacy: string;
     copyright: string;
     trademarks: string;
     footnote: string;
@@ -296,6 +297,7 @@ export const landing: Record<Lang, LandingCopy> = {
       releases: 'Releases',
       license: 'License',
       security: 'Security',
+      privacy: 'Privacy',
       copyright: '© 2026 Izan Vilchez Alcantara. Distro Forge is free software under the GNU GPL version 3.',
       trademarks: 'Product names and logos are trademarks of their owners.',
       footnote: '¹ Measured on {date} on Fedora with KVM and a warm package cache.',
@@ -509,6 +511,7 @@ export const landing: Record<Lang, LandingCopy> = {
       releases: 'Versiones',
       license: 'Licencia',
       security: 'Seguridad',
+      privacy: 'Privacidad',
       copyright: '© 2026 Izan Vilchez Alcantara. Distro Forge es software libre con la GNU GPL versión 3.',
       trademarks: 'Los nombres y logos de productos son marcas de sus dueños.',
       footnote: '¹ Medido el {date} en Fedora con KVM y la caché de paquetes llena.',
