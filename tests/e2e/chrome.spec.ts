@@ -58,3 +58,11 @@ test('the theme menu gives its options their own colours so they stay readable',
   for (const colour of colours) expect(colour).not.toBe('rgba(0, 0, 0, 0)');
   expect(colours[0]).not.toBe(colours[1]);
 });
+
+for (const [lang, path] of [['en', ''], ['es', 'es/']] as const) {
+  test(`the button that opens the Product menu on a phone is named in ${lang === 'en' ? 'English' : 'Spanish'}`, async ({ page }) => {
+    await page.goto(`/distro-forge-web/${path}`);
+    const t = landing[lang];
+    await expect(page.locator('.nav__expand').first()).toHaveAttribute('aria-label', t.nav.expand.replace('{label}', t.nav.product));
+  });
+}

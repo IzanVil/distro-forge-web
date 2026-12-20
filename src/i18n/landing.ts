@@ -25,6 +25,7 @@ export interface LandingCopy {
     news: string;
     source: string;
     menu: string;
+    expand: string;
     language: string;
     theme: { label: string; dark: string; light: string; auto: string };
   };
@@ -117,6 +118,7 @@ export const landing: Record<Lang, LandingCopy> = {
       news: 'News',
       source: 'GitHub',
       menu: 'Menu',
+      expand: 'Show {label} links',
       language: 'Español',
       theme: { label: 'Select theme', dark: 'Dark', light: 'Light', auto: 'Auto' },
     },
@@ -329,6 +331,7 @@ export const landing: Record<Lang, LandingCopy> = {
       news: 'Novedades',
       source: 'GitHub',
       menu: 'Menú',
+      expand: 'Mostrar los enlaces de {label}',
       language: 'English',
       theme: { label: 'Seleccionar tema', dark: 'Oscuro', light: 'Claro', auto: 'Automático' },
     },
