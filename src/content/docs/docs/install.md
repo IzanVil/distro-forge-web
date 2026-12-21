@@ -37,7 +37,7 @@ Press Ctrl+C in the terminal to stop Distro Forge. A build that is still running
 | Variable | Meaning | Default |
 |---|---|---|
 | `DISTRO_FORGE_PORT` | Port of the web interface | `8484` |
-| `DISTRO_FORGE_DATA` | Where builds, ISOs and caches are kept | `~/.local/share/distro-forge` |
+| `DISTRO_FORGE_DATA` | Where builds, ISOs and caches are kept. It must be on a Linux file system: exFAT and FAT cannot hold the links a build needs | `~/.local/share/distro-forge` |
 
 For example, to use another port:
 

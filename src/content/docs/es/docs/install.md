@@ -37,7 +37,7 @@ Pulsa Ctrl+C en la terminal para parar Distro Forge. Si hay una build en marcha,
 | Variable | Qué es | Por defecto |
 |---|---|---|
 | `DISTRO_FORGE_PORT` | Puerto de la interfaz web | `8484` |
-| `DISTRO_FORGE_DATA` | Dónde se guardan las builds, las ISO y las cachés | `~/.local/share/distro-forge` |
+| `DISTRO_FORGE_DATA` | Dónde se guardan las builds, las ISO y las cachés. Tiene que estar en un sistema de ficheros de Linux: exFAT y FAT no admiten los enlaces que necesita una build | `~/.local/share/distro-forge` |
 
 Por ejemplo, para usar otro puerto:
 
