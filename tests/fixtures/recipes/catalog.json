@@ -1,0 +1,35 @@
+[
+  {
+    "id": "light-laptop",
+    "title": {
+      "en": "Light laptop",
+      "es": "Portátil ligero"
+    },
+    "summary": {
+      "en": "Xfce for an old laptop: compressed swap for little memory, battery savings and no LibreOffice.",
+      "es": "Xfce para un portátil viejo: swap comprimida para poca memoria, ahorro de batería y sin LibreOffice."
+    }
+  },
+  {
+    "id": "developer",
+    "title": {
+      "en": "Developer workstation",
+      "es": "Estación de desarrollo"
+    },
+    "summary": {
+      "en": "GNOME with compilers, Python, Node.js, Podman and search tools. A script raises the limit of watched files that editors and dev servers run into.",
+      "es": "GNOME con compiladores, Python, Node.js, Podman y herramientas de búsqueda. Un script sube el límite de ficheros vigilados con el que chocan los editores y los servidores de desarrollo."
+    }
+  },
+  {
+    "id": "console",
+    "title": {
+      "en": "Console",
+      "es": "Consola"
+    },
+    "summary": {
+      "en": "A small image without a desktop: a network, a remote shell and an editor.",
+      "es": "Una imagen pequeña sin escritorio: red, conexión remota y un editor."
+    }
+  }
+]

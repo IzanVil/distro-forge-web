@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:fixture": "RELEASES_FILE=tests/fixtures/releases.json astro build",
+    "build:fixture": "RECIPES_DIR=tests/fixtures/recipes RELEASES_FILE=tests/fixtures/releases.json astro build",
     "preview": "astro preview --port 4321",
     "typecheck": "astro check",
     "test": "vitest run --passWithNoTests",
