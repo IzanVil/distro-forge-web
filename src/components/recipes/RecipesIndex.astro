@@ -1,0 +1,204 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { landing, type Lang } from '../../i18n/landing';
+import { homePath } from '../../i18n/links';
+import { formatDate } from '../../lib/notes';
+import { formatSize, loadRecipes } from '../../lib/recipes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = landing[lang].recipes;
+const base = import.meta.env.BASE_URL;
+const recipes = await loadRecipes();
+const [before, after] = t.how.split('{import}');
+const desktops = { kde: 'KDE Plasma', gnome: 'GNOME', xfce: 'Xfce', none: t.noDesktop };
+const tested = (version: string, date: string) =>
+  t.tested.replace('{version}', version).replace('{date}', formatDate(date, lang));
+const headings = recipes.map((recipe) => ({ depth: 2, slug: recipe.id, text: recipe.title[lang] }));
+const sidebar = [
+  { label: t.title, link: '/recipes/' },
+  { label: t.guide, link: '/docs/recipes/' },
+];
+---
+<StarlightPage frontmatter={{ title: t.title, description: t.lead, prev: false, next: false }} headings={headings} sidebar={sidebar}>
+  <p>{t.lead}</p>
+  <p>{before}<strong>{t.importLabel}</strong>{after} <a href={`${homePath(lang, base)}docs/recipes/`}>{t.guide}</a>.</p>
+  <div class="recipes not-content">
+    {recipes.map((recipe) => (
+      <article class="recipe" id={recipe.id} aria-labelledby={`${recipe.id}-title`}>
+        <h2 id={`${recipe.id}-title`}>{recipe.title[lang]}</h2>
+        <p>{recipe.summary[lang]}</p>
+        <dl>
+          <div>
+            <dt>{t.desktop}</dt>
+            <dd>{desktops[recipe.desktop]}, Debian {recipe.release}</dd>
+          </div>
+          {([[t.add, recipe.add], [t.remove, recipe.remove]] as const).filter(([, names]) => names.length > 0).map(([label, names]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd class="recipe__packages" translate="no">{names.map((name) => <code>{name}</code>)}</dd>
+            </div>
+          ))}
+          <div>
+            <dt>{t.size}</dt>
+            <dd>{formatSize(recipe.isoBytes, lang)}</dd>
+          </div>
+        </dl>
+        {recipe.scripts.length > 0 && (
+          <div class="recipe__scripts">
+            <p>{t.scripts}</p>
+            {recipe.scripts.map((script) => (
+              <details>
+                <summary>{t.showScript.replace('{name}', script.name)}</summary>
+                <pre translate="no" tabindex="0"><code>{script.content}</code></pre>
+              </details>
+            ))}
+          </div>
+        )}
+        <div class="recipe__end">
+          <p>{tested(recipe.version, recipe.testedOn)}</p>
+          <a class="recipe__download" href={`${base}recipes/${recipe.id}.json`} download={`distro-forge-${recipe.id}.json`} aria-describedby={`${recipe.id}-title`}>{t.download}</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</StarlightPage>
+
+<style>
+  .recipes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .recipe {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    scroll-margin-top: calc(var(--sl-nav-height) + 1.5rem);
+  }
+  .recipe h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .recipe p,
+  .recipe dl,
+  .recipe dd {
+    margin: 0;
+  }
+  .recipe dl {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .recipe dl > div {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+  }
+  .recipe dt,
+  .recipe__end p {
+    color: var(--ink-muted);
+  }
+  .recipe__packages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  .recipe__packages code {
+    padding: 0.125rem 0.5rem;
+    border-radius: 6px;
+    background: var(--code-bg);
+    color: var(--code-ink);
+    font: 0.8125rem/1.6 var(--font-mono);
+  }
+  .recipe__scripts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    background: var(--warning-soft);
+    color: var(--ink);
+  }
+  .recipe__scripts summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .recipe__scripts summary::before {
+    flex: none;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    margin-right: 0.625rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    content: '';
+    transform: rotate(-45deg);
+    transition: transform 160ms ease;
+  }
+  .recipe__scripts details[open] summary::before {
+    transform: rotate(45deg);
+  }
+  .recipe__scripts summary::-webkit-details-marker {
+    display: none;
+  }
+  .recipe__scripts pre {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    overflow-x: auto;
+    border-radius: 6px;
+    background: var(--code-bg);
+    color: var(--code-ink);
+    font: 0.8125rem/1.6 var(--font-mono);
+  }
+  .recipe__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .recipe__download {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .recipe__download:hover {
+    background: var(--accent-soft);
+  }
+  @media (max-width: 30rem) {
+    .recipe {
+      padding: 1rem;
+    }
+    .recipe dl > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .recipe__download {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+</style>

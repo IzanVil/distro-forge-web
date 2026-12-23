@@ -8,6 +8,8 @@ export const installPath = (lang: Lang, base: string): string => `${homePath(lan
 
 export const privacyPath = (lang: Lang, base: string): string => `${homePath(lang, base)}docs/privacy/`;
 
+export const recipesPath = (lang: Lang, base: string): string => `${homePath(lang, base)}recipes/`;
+
 export const newsPath = (lang: Lang, base: string): string => `${homePath(lang, base)}news/`;
 
 export function navLinks(lang: Lang, base: string): [string, string][] {
@@ -17,6 +19,7 @@ export function navLinks(lang: Lang, base: string): [string, string][] {
     [`${home}#wizard`, t.nav.product],
     [`${home}#compare`, t.nav.compare],
     [installPath(lang, base), t.nav.docs],
+    [recipesPath(lang, base), t.nav.recipes],
     [newsPath(lang, base), t.nav.news],
     [repo, t.nav.source],
   ];
@@ -39,6 +42,7 @@ export function footerColumns(lang: Lang, base: string): { title: string; links:
       title: t.footer.docs,
       links: [
         [installPath(lang, base), t.footer.install],
+        [recipesPath(lang, base), t.nav.recipes],
         [newsPath(lang, base), t.nav.news],
       ],
     },

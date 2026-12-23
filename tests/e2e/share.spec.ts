@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const image = 'https://izanvil.github.io/distro-forge-web/share.jpg';
-const pages = ['', 'es/', 'docs/install/', 'es/docs/blueprint/', 'news/', 'es/news/v0.2.3/'];
+const pages = ['', 'es/', 'docs/install/', 'es/docs/blueprint/', 'news/', 'es/news/v0.2.3/', 'recipes/', 'es/recipes/'];
 
 test('every kind of page carries the share image and a large card', async ({ page }) => {
   for (const path of pages) {

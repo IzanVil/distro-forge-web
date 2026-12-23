@@ -22,6 +22,7 @@ export interface LandingCopy {
     card: { title: string; line: string; alt: string };
     compare: string;
     docs: string;
+    recipes: string;
     news: string;
     source: string;
     menu: string;
@@ -68,6 +69,22 @@ export interface LandingCopy {
   faq: { h2: string; p: string; link: string; items: { q: string; a: string }[] };
   close: { h2: string; p: string };
   news: { title: string; lead: string; published: string; github: string; onlyEnglish: string };
+  recipes: {
+    title: string;
+    lead: string;
+    how: string;
+    importLabel: string;
+    guide: string;
+    desktop: string;
+    noDesktop: string;
+    add: string;
+    remove: string;
+    size: string;
+    tested: string;
+    scripts: string;
+    showScript: string;
+    download: string;
+  };
   notFound: { title: string; h1: string; p: string; home: string; docs: string };
   footer: {
     lede: string;
@@ -116,6 +133,7 @@ export const landing: Record<Lang, LandingCopy> = {
       },
       compare: 'Compare',
       docs: 'Docs',
+      recipes: 'Recipes',
       news: 'News',
       source: 'GitHub',
       menu: 'Menu',
@@ -280,6 +298,22 @@ export const landing: Record<Lang, LandingCopy> = {
       github: 'View this release on GitHub',
       onlyEnglish: 'The notes of this release are only in English.',
     },
+    recipes: {
+      title: 'Recipes',
+      lead: 'Ready-made designs you can load in Distro Forge, change and build.',
+      how: 'Download a recipe, open Distro Forge and choose {import} in the Base step.',
+      importLabel: 'Import recipe',
+      guide: 'How recipes work',
+      desktop: 'Desktop',
+      noDesktop: 'None',
+      add: 'Adds',
+      remove: 'Removes',
+      size: 'ISO size',
+      tested: 'Last built and boot-tested with {version} on {date}',
+      scripts: 'This recipe has first-boot scripts. They run as root on the live system.',
+      showScript: 'Read {name}',
+      download: 'Download recipe',
+    },
     notFound: {
       title: 'Page not found',
       h1: 'This page does not exist',
@@ -330,6 +364,7 @@ export const landing: Record<Lang, LandingCopy> = {
       },
       compare: 'Comparar',
       docs: 'Docs',
+      recipes: 'Recetas',
       news: 'Novedades',
       source: 'GitHub',
       menu: 'Menú',
@@ -493,6 +528,22 @@ export const landing: Record<Lang, LandingCopy> = {
       published: 'Publicada el {date}',
       github: 'Ver esta release en GitHub',
       onlyEnglish: 'Las notas de esta release solo están en inglés.',
+    },
+    recipes: {
+      title: 'Recetas',
+      lead: 'Diseños listos para cargar en Distro Forge, cambiar y construir.',
+      how: 'Descarga una receta, abre Distro Forge y elige {import} en el paso Base.',
+      importLabel: 'Importar receta',
+      guide: 'Cómo funcionan las recetas',
+      desktop: 'Escritorio',
+      noDesktop: 'Ninguno',
+      add: 'Añade',
+      remove: 'Quita',
+      size: 'Tamaño de la ISO',
+      tested: 'Construida y arrancada por última vez con la {version} el {date}',
+      scripts: 'Esta receta trae scripts de primer arranque. Se ejecutan como root en el sistema live.',
+      showScript: 'Leer {name}',
+      download: 'Descargar receta',
     },
     notFound: {
       title: 'Página no encontrada',
