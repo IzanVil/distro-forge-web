@@ -3,7 +3,7 @@ title: The Blueprint
 description: Every setting of a distro, its rules and its default.
 ---
 
-A Blueprint is the description of one distro: everything you choose in the wizard. Distro Forge checks it before every build and turns it into live-build files. Each build keeps its Blueprint in `jobs/<build id>/job.json` inside the data folder.
+A Blueprint is the description of one distro: everything you choose in the wizard. Distro Forge checks it before every build and turns it into live-build files. Each build keeps its Blueprint in `jobs/<build id>/job.json` inside the data folder. To keep one as a file or share it, see [Recipes](../recipes/).
 
 ## Fields
 

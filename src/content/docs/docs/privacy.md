@@ -12,6 +12,7 @@ This page covers two things: this website, and the Distro Forge program you inst
 - **One thing in your browser.** If you pick a theme, light, dark or auto, the site keeps that choice in your browser's `localStorage` under the key `starlight-theme` so the next page uses it. It never leaves your computer. Clear the site data of this site to remove it.
 - **The interactive wizard** on the home page runs entirely in your browser from a fixed snapshot of the real interface. It builds nothing and sends nothing.
 - **The news pages** show the release notes that were read from GitHub when the site was last built. Your browser does not contact GitHub to show them.
+- **The recipe gallery** works the same way: the recipes were read from GitHub when the site was last built, and a download comes from this site. Nothing counts the downloads.
 
 ### Who hosts it
 

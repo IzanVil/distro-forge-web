@@ -27,6 +27,8 @@ Every push to `main` builds the site, runs `pnpm check` and publishes it to GitH
 
 Without the secret the workflow says so and succeeds, and the news pages update on the next push to `main` or a run of `Deploy` started by hand. When the token expires, make a new one and replace the secret.
 
+The recipe gallery reads `recipes/` of `IzanVil/distro-forge` at build time, all at one commit. It shows only the recipes with a boot test in `manifest.json`, and the build fails when a recipe is not the one that was tested. Set `RECIPES_DIR` to read them from a local folder instead; `pnpm check` uses the copies in `tests/fixtures/recipes`.
+
 Release notes are written in two parts, `## English` and then `## Español`; the site shows each part in its language, and the English notes with a note on Spanish pages when a release has no Spanish part.
 
 ## Security

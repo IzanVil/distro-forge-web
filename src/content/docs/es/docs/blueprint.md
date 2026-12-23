@@ -3,7 +3,7 @@ title: El Blueprint
 description: Cada ajuste de una distro, sus reglas y su valor por defecto.
 ---
 
-Un Blueprint es la descripción de una distro: todo lo que eliges en el asistente. Distro Forge lo comprueba antes de cada build y lo convierte en ficheros de live-build. Cada build guarda su Blueprint en `jobs/<id de la build>/job.json`, dentro de la carpeta de datos.
+Un Blueprint es la descripción de una distro: todo lo que eliges en el asistente. Distro Forge lo comprueba antes de cada build y lo convierte en ficheros de live-build. Cada build guarda su Blueprint en `jobs/<id de la build>/job.json`, dentro de la carpeta de datos. Para guardarlo como fichero o compartirlo, mira [Recetas](../recipes/).
 
 ## Campos
 

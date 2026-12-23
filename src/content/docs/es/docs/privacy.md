@@ -12,6 +12,7 @@ Esta página trata dos cosas: esta web y el programa Distro Forge que instalas. 
 - **Una sola cosa en tu navegador.** Si eliges un tema, claro, oscuro o automático, la web guarda esa elección en el `localStorage` de tu navegador con la clave `starlight-theme` para que la página siguiente la use. No sale de tu ordenador. Borra los datos de este sitio para quitarla.
 - **El asistente interactivo** de la portada funciona entero en tu navegador a partir de una captura fija de la interfaz real. No construye nada y no envía nada.
 - **Las páginas de novedades** muestran las notas de versión que se leyeron de GitHub la última vez que se construyó la web. Tu navegador no contacta con GitHub para mostrarlas.
+- **La galería de recetas** funciona igual: las recetas se leyeron de GitHub la última vez que se construyó la web, y las descargas salen de esta misma web. Nada cuenta las descargas.
 
 ### Quién la aloja
 
