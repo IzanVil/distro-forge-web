@@ -31,7 +31,7 @@ Los mensajes del terminal salen en inglés; aquí van tal cual, con lo que signi
 
 ## Builds que fallan
 
-**La build se para en `9900-check-live-user.chroot`.** Un paquete de la imagen creó una cuenta con el nombre del usuario live, como `sddm` o `lightdm`. Elige otro usuario live en el paso Sistema.
+**La build se para en `9900-check-live-user.chroot`.** Un paquete de la imagen creó una cuenta o un grupo con el nombre del usuario live, como `sddm` o `lightdm`. Elige otro usuario live en el paso Sistema.
 
 **La build se para en `9910-check-first-boot.chroot`.** Un script de primer arranque necesita un intérprete que la imagen no tiene, y el log dice qué script es. Añade su paquete, por ejemplo `python3`, en el paso Paquetes.
 

@@ -29,7 +29,7 @@ description: The messages Distro Forge shows when something goes wrong, and what
 
 ## Builds that fail
 
-**The build stops at `9900-check-live-user.chroot`.** A package in the image created an account with the live user's name, such as `sddm` or `lightdm`. Choose another live user in the System step.
+**The build stops at `9900-check-live-user.chroot`.** A package in the image created an account or a group with the live user's name, such as `sddm` or `lightdm`. Choose another live user in the System step.
 
 **The build stops at `9910-check-first-boot.chroot`.** A first-boot script needs an interpreter the image lacks, and the log names the script. Add its package, for example `python3`, in the Packages step.
 

@@ -20,7 +20,7 @@ A Blueprint is the description of one distro: everything you choose in the wizar
 | `appearance.theme`, `appearance.icons`, `appearance.font` | Letters, digits, spaces and `. _ + -`, up to 64 characters. | `Breeze`, `breeze-dark`, `Noto Sans` |
 | `appearance.wallpaperColor` | A colour as `#rrggbb`. | `#1e1e2e` |
 | `system.hostname` | Lowercase letters, digits and hyphens, dot-separated, up to 63 characters. | `forge` |
-| `system.liveUser` | Lowercase letters, digits, `_` and `-`, starting with a letter or `_`, up to 32 characters. Never `root`, nor an account every Debian system has, such as `daemon` or `www-data`. | `user` |
+| `system.liveUser` | Lowercase letters, digits, `_` and `-`, starting with a letter, up to 32 characters. Never `root`, nor an account or group every Debian system has, such as `www-data`, `staff` or `video`. | `user` |
 | `system.timezone` | A time zone of Debian's `tzdata`, such as `Europe/Madrid`. | `UTC` |
 | `system.keyboard` | A keyboard layout of Debian's `xkb-data`, such as `es`. | `us` |
 | `system.locale` | A locale Debian supports, such as `es_ES.UTF-8`. | `en_US.UTF-8` |
@@ -30,7 +30,7 @@ A Blueprint is the description of one distro: everything you choose in the wizar
 
 The live system replaces an unknown time zone, keyboard layout or locale without saying so: a misspelt time zone becomes UTC and an unknown locale leaves the system in `C`. So Distro Forge accepts only values from Debian's own lists.
 
-The live user is checked twice. A name Debian already uses is refused in the wizard, and the build stops if a package installed into the image creates an account with that name, such as `sddm` or `lightdm`, because live-config would then create no live user.
+The live user is checked twice. A name Debian already uses is refused in the wizard, and the build stops if a package installed into the image creates an account or a group with that name, such as `sddm` or `lightdm`, because live-config would then create no live user.
 
 ## What it becomes
 

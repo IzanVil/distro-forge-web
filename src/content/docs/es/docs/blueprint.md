@@ -20,7 +20,7 @@ Un Blueprint es la descripción de una distro: todo lo que eliges en el asistent
 | `appearance.theme`, `appearance.icons`, `appearance.font` | Letras, cifras, espacios y `. _ + -`, hasta 64 caracteres. | `Breeze`, `breeze-dark`, `Noto Sans` |
 | `appearance.wallpaperColor` | Un color escrito como `#rrggbb`. | `#1e1e2e` |
 | `system.hostname` | Letras minúsculas, cifras y guiones, separados por puntos, hasta 63 caracteres. | `forge` |
-| `system.liveUser` | Letras minúsculas, cifras, `_` y `-`, empezando por una letra o `_`, hasta 32 caracteres. Nunca `root`, ni una cuenta que tenga todo sistema Debian, como `daemon` o `www-data`. | `user` |
+| `system.liveUser` | Letras minúsculas, cifras, `_` y `-`, empezando por una letra, hasta 32 caracteres. Nunca `root`, ni una cuenta o un grupo que tenga todo sistema Debian, como `www-data`, `staff` o `video`. | `user` |
 | `system.timezone` | Una zona horaria del `tzdata` de Debian, como `Europe/Madrid`. | `UTC` |
 | `system.keyboard` | Una distribución de teclado del `xkb-data` de Debian, como `es`. | `us` |
 | `system.locale` | Un locale que admita Debian, como `es_ES.UTF-8`. | `en_US.UTF-8` |
@@ -30,7 +30,7 @@ Un Blueprint es la descripción de una distro: todo lo que eliges en el asistent
 
 El sistema live cambia sin avisar una zona horaria, una distribución de teclado o un locale desconocidos: una zona horaria mal escrita se convierte en UTC y un locale desconocido deja el sistema en `C`. Por eso Distro Forge solo acepta valores de las listas de Debian.
 
-El usuario live se comprueba dos veces. Un nombre que ya usa Debian se rechaza en el asistente, y la build se para si un paquete instalado en la imagen crea una cuenta con ese nombre, como `sddm` o `lightdm`, porque entonces live-config no crearía el usuario live.
+El usuario live se comprueba dos veces. Un nombre que ya usa Debian se rechaza en el asistente, y la build se para si un paquete instalado en la imagen crea una cuenta o un grupo con ese nombre, como `sddm` o `lightdm`, porque entonces live-config no crearía el usuario live.
 
 ## En qué se convierte
 
