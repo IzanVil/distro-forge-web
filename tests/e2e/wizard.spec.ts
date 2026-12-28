@@ -8,8 +8,20 @@ const title = (snapshot: Snapshot, id: string): string => snapshot.steps.find((s
 const interactive = (page: Page) => page.locator('df-wizard[mode="interactive"]');
 const stepTitle = (page: Page) => interactive(page).locator('.step-title');
 
+async function loadLazyImages(page: Page): Promise<void> {
+  await page.evaluate(() =>
+    Promise.all(
+      [...document.images].map((image) => {
+        image.loading = 'eager';
+        return image.decode().catch(() => undefined);
+      }),
+    ),
+  );
+}
+
 async function ready(page: Page): Promise<void> {
   await expect(stepTitle(page)).toBeVisible();
+  await loadLazyImages(page);
   await page.waitForLoadState('networkidle');
 }
 
