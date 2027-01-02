@@ -73,6 +73,15 @@ test('the wizard sends nothing and never leaves the page', async ({ page }) => {
   expect(page.url()).toBe(url);
 });
 
+test('the buttons that would do nothing in the copy are off', async ({ page }) => {
+  await page.goto('/distro-forge-web/#wizard');
+  const wizard = interactive(page);
+  await expect(wizard.getByRole('button', { name: 'Import recipe' })).toBeDisabled();
+  await wizard.getByRole('link', { name: 'Review', exact: true }).click();
+  await expect(wizard.getByRole('button', { name: 'Build ISO' })).toBeDisabled();
+  await expect(wizard.locator('.step-footer button')).toBeEnabled();
+});
+
 test('the wizard follows the dark page theme', async ({ browser }) => {
   const page = await browser.newPage({ colorScheme: 'dark' });
   await page.goto('/distro-forge-web/#wizard');

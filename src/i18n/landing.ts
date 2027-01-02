@@ -114,7 +114,7 @@ export const landing: Record<Lang, LandingCopy> = {
     },
     nav: {
       skip: 'Skip to content',
-      main: 'Main',
+      main: 'Site',
       product: 'Product',
       build: 'Build',
       see: 'See it',
@@ -157,8 +157,8 @@ export const landing: Record<Lang, LandingCopy> = {
     },
     wizard: {
       h2: 'The wizard, from Debian release to review',
-      p: 'Seven steps: Base, Desktop, Packages, Appearance, System, Scripts and Review. Each change updates the live-build files that the review shows.',
-      label: 'A working copy of the Distro Forge wizard. Nothing you choose here is sent or built.',
+      p: 'Seven steps: Base, Desktop, Packages, Appearance, System, Scripts and Review. In Distro Forge, each change updates the live-build files it will write. This copy is for looking through the steps: it builds nothing.',
+      label: 'A copy of the Distro Forge wizard to look through. Only the buttons that change the step are on, and nothing you type is sent or built.',
     },
     checks: {
       h2: 'Mistakes caught before the ISO build starts',
@@ -346,7 +346,7 @@ export const landing: Record<Lang, LandingCopy> = {
     },
     nav: {
       skip: 'Ir al contenido',
-      main: 'Principal',
+      main: 'Sitio web',
       product: 'Producto',
       build: 'Construir',
       see: 'Verlo',
@@ -389,12 +389,12 @@ export const landing: Record<Lang, LandingCopy> = {
     },
     wizard: {
       h2: 'El asistente, de la versión de Debian a la revisión',
-      p: 'Siete pasos: Base, Escritorio, Paquetes, Apariencia, Sistema, Scripts y Revisar. Cada cambio actualiza los ficheros de live-build que enseña la revisión.',
-      label: 'Una copia que funciona del asistente de Distro Forge. Nada de lo que elijas aquí se envía ni se construye.',
+      p: 'Siete pasos: Base, Escritorio, Paquetes, Apariencia, Sistema, Scripts y Revisar. En Distro Forge, cada cambio actualiza los ficheros de live-build que escribirá. Esta copia es para recorrer los pasos: no construye nada.',
+      label: 'Una copia del asistente de Distro Forge para recorrer sus pasos. Solo están activos los botones que cambian de paso, y nada de lo que escribas se envía ni se construye.',
     },
     checks: {
       h2: 'Errores detectados antes de construir la ISO',
-      p: 'Un paquete mal escrito para live-build a mitad de camino. Distro Forge revisa nombres, scripts y firmware mientras todavía estás eligiendo.',
+      p: 'Un paquete mal escrito detiene live-build a mitad de camino. Distro Forge revisa nombres, scripts y firmware mientras todavía estás eligiendo.',
       packages: {
         h3: 'Comprueba cada nombre de paquete de Debian',
         p: 'El buscador lee el índice del archivo de Debian de tu versión y marca los nombres que no existen.',
