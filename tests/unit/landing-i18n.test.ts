@@ -35,6 +35,12 @@ describe('landing copy', () => {
     expect(landing.es.hero.fact).toContain('16 minutos');
   });
 
+  test('the footer says that Distro Forge is not part of Debian and who owns the Debian mark', () => {
+    expect(landing.en.footer.trademarks).toContain('not affiliated with or endorsed by the Debian Project');
+    expect(landing.es.footer.trademarks).toContain('no está afiliado al Proyecto Debian ni cuenta con su respaldo');
+    for (const lang of ['en', 'es'] as const) expect(landing[lang].footer.trademarks).toContain('Software in the Public Interest, Inc.');
+  });
+
   test('no text names the maintainer’s email', () => {
     for (const lang of ['en', 'es'] as const) expect(strings(landing[lang]).join(' ')).not.toMatch(/@[a-z0-9-]+\.[a-z]/i);
   });
