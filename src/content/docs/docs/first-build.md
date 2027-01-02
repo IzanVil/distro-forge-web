@@ -15,6 +15,8 @@ Distro Forge opens on the system check. Building stays off until every item pass
 
 ![The Base step](../../../assets/docs/en/2-base.png)
 
+To start from a ready-made design, choose **Import recipe** or drop the file on the box. It fills in every step. See [recipes](../recipes/).
+
 - **Name**: shown on the build screen and used for the ISO file name.
 - **Debian release**: Debian 13 trixie, the current stable release and the default; Debian 14 forky, testing, with newer software that changes from day to day; or Debian 12 bookworm, the previous stable release.
 - **Architecture**: amd64, 64-bit PCs. It is the only one in this version.
@@ -60,6 +62,8 @@ Shell scripts that run as root, in order, when the live system starts. ShellChec
 ![The Review step](../../../assets/docs/en/8-review.png)
 
 Check your choices; each part has an **Edit** link back to its step. **Build ISO** starts the build. It stays off while the system check fails or while a choice needs fixing, and the page lists what to fix with a link to its step.
+
+**Export recipe** saves the design as a file, to keep it or share it. See [recipes](../recipes/).
 
 ## While it builds
 

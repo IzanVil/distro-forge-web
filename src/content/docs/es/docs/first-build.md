@@ -15,6 +15,8 @@ Distro Forge se abre en la comprobación del sistema. No se puede construir hast
 
 ![El paso Base](../../../../assets/docs/es/2-base.png)
 
+Para partir de un diseño ya hecho, elige **Importar receta** o suelta el fichero sobre el recuadro. Rellena todos los pasos. Mira [recetas](../recipes/).
+
 - **Nombre**: aparece en la pantalla de la build y da nombre al fichero de la ISO.
 - **Versión de Debian**: Debian 13 trixie, la estable actual y la que viene por defecto; Debian 14 forky, testing, con software más nuevo que cambia cada día; o Debian 12 bookworm, la estable anterior.
 - **Arquitectura**: amd64, PC de 64 bits. Es la única en esta versión.
@@ -60,6 +62,8 @@ Scripts de shell que se ejecutan como root, en orden, cuando arranca el sistema 
 ![El paso Revisar](../../../../assets/docs/es/8-review.png)
 
 Repasa lo que has elegido; cada parte tiene un enlace **Editar** a su paso. **Construir ISO** lanza la build. Está desactivado mientras falle la comprobación del sistema o haya algo que corregir, y la página dice qué corregir con un enlace a su paso.
+
+**Exportar receta** guarda el diseño como fichero, para conservarlo o compartirlo. Mira [recetas](../recipes/).
 
 ## Mientras se construye
 
