@@ -35,7 +35,7 @@ export const tools: Tool[] = [
       es: 'Ajustes elegidos en una página web, construidos con live-build',
       source: `${FORGE}#distro-forge`,
     },
-    interface: { en: 'A web page on your own computer', es: 'Una página web en tu propio ordenador', source: `${FORGE}#start` },
+    interface: { en: 'A web page on your own computer', es: 'Una página web en tu propio ordenador', source: `${FORGE}#quick-start` },
     needsRoot: { en: 'No: rootless Podman', es: 'No: Podman sin root', source: `${FORGE}#what-it-does` },
     bootCheck: {
       en: 'Automatic, in QEMU, after every build',
@@ -93,16 +93,20 @@ export const tools: Tool[] = [
     name: 'penguins-eggs',
     url: EGGS,
     startsFrom: { en: 'The system it runs on', es: 'El sistema en el que se ejecuta', source: EGGS },
-    interface: { en: 'Command line: eggs', es: 'Línea de órdenes: eggs', source: EGGS },
+    interface: {
+      en: 'Command line, or a wizard in the terminal',
+      es: 'Línea de órdenes, o un asistente en la terminal',
+      source: `${EGGS}#installed-tools`,
+    },
     needsRoot: {
-      en: 'Yes: sudo eggs remaster',
-      es: 'Sí: sudo eggs remaster',
-      source: `${EGGS}/blob/master/DOCS/2-user-manual/2-commands.md#eggs-remaster`,
+      en: 'Yes: sudo eggs produce',
+      es: 'Sí: sudo eggs produce',
+      source: `${EGGS}#quick-usage`,
     },
     builds: {
       en: 'Hybrid live ISOs (UEFI and BIOS) of many distributions',
       es: 'ISOs live híbridas (UEFI y BIOS) de muchas distribuciones',
-      source: `${EGGS}#key-features`,
+      source: `${EGGS}#installed-tools`,
     },
   },
   {
