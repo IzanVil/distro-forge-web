@@ -118,6 +118,19 @@ html[data-theme='dark'] .iso-card__tick { color: #74c995; }
 .how__panel { --p-h: 520px; }
 @media (min-width: 1024px) { .how__grid > .how__panel { height: 100%; } }
 .how__panel .dg { width: 100%; height: 100%; }
+.how__panel, .install__panel > .link {
+  --ink: color-mix(in oklab, var(--ground-ink) 85%, black);
+  --muted: color-mix(in oklab, var(--ink) 60%, var(--ground-muted));
+  --line-strong: color-mix(in oklab, var(--ink) 24%, transparent);
+  color: var(--ink);
+}
+html[data-theme='dark'] .how__panel {
+  --bg: var(--ground-surface); --surface: var(--ground-surface); --card: var(--ground-surface);
+  --accent: var(--ground-accent); --accent-ink: var(--ground-surface); --action: var(--ground-ink);
+}
+.install__panel::before { z-index: -1; }
+html[data-theme='dark'] .install__panel { --calm: var(--ground-surface); }
+html[data-theme='dark'] .install__panel > .link { --action: var(--ground-ink); }
 
 .video__grid { align-items: start; }
 .video__frame { --ratio: 62.5%; background: var(--surface); }
